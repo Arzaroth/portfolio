@@ -37,6 +37,8 @@ interface View {
 
 const VIEW_KEYS = ['yaw', 'pitch', 'r', 'tx', 'ty', 'tz'] as const;
 
+const pause = () => new Promise<void>((r) => setTimeout(r, 0));
+
 const need = <T extends Element>(root: ParentNode, sel: string) => {
   const el = root.querySelector<T>(sel);
   if (!el) throw new Error(`missing ${sel}`);
@@ -217,6 +219,7 @@ export async function startRoom(root: HTMLElement) {
       o.userData.pick = tag;
     });
     servers.push(sv);
+    if (servers.length % 6 === 0) await pause();
   }
 
   const sw = servers.find((x) => x.id === 'switch');
@@ -296,6 +299,7 @@ export async function startRoom(root: HTMLElement) {
   add(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 12), black, 0, 0.22, 0, chair);
   add(new THREE.CylinderGeometry(0.26, 0.26, 0.025, 5), black, 0, 0.03, 0, chair);
 
+  await pause();
   const plant = buildPlant();
   plant.position.set(1.02, 0, 0.5);
   plant.scale.setScalar(1.35);
@@ -305,6 +309,7 @@ export async function startRoom(root: HTMLElement) {
     o.userData.pick = plantTag;
   });
 
+  await pause();
   const { cat, tick: catTick } = buildCat(SOFT ? 0 : MOBILE ? 12 : 22);
   cat.position.set(-0.02, rackTop, 0.12);
   cat.rotation.y = -1.0;
@@ -594,6 +599,20 @@ export async function startRoom(root: HTMLElement) {
       dive();
     }
   });
+
+  await pause();
+  renderer.setRenderTarget(LITE ? null : composer.readBuffer);
+  await renderer.compileAsync(scene, camera);
+  renderer.setRenderTarget(null);
+  const textures = new Set<THREE.Texture>();
+  scene.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    for (const m of [o.material].flat() as THREE.MeshStandardMaterial[]) for (const t of [m.map, m.emissiveMap, m.bumpMap]) if (t) textures.add(t);
+  });
+  for (const t of textures) {
+    renderer.initTexture(t);
+    await pause();
+  }
 
   need<HTMLElement>(root, '.rk-loading').remove();
 

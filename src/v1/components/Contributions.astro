@@ -1,0 +1,49 @@
+---
+import Pane from './Pane.astro';
+import { friendHref, friendUnit, upstreamHref } from '../../data/projects';
+import { live } from '../../data/live';
+
+const { friends, upstream } = await live();
+const fmt = (n: number) => n.toLocaleString('en-US');
+---
+
+<Pane id="contributions" title="Other people's code" lede="Friends' projects I contribute to, and patches sent upstream.">
+  <div class="friends">
+    {
+      friends.map((f, i) => (
+        <article class="entry rv" style={`--k:${3 + i}`}>
+          <div class="count">
+            <span data-count={f.count}>{fmt(f.count)}</span>
+            <small>{friendUnit(f)}</small>
+          </div>
+          <h3>{f.name}</h3>
+          <div class="meta">{f.when}</div>
+          <div class="links">
+            <a href={friendHref(f)} target="_blank" rel="noopener">
+              My {friendUnit(f)}
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <div class="upstream-wrap rv" style="--k:6">
+    <table class="upstream">
+      <caption>Sent upstream</caption>
+      <tbody>
+        {
+          upstream.map((u) => (
+            <tr>
+              <td>
+                <a href={upstreamHref(u)} target="_blank" rel="noopener">
+                  {u.name}
+                </a>
+              </td>
+              <td class="n">{u.when}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</Pane>

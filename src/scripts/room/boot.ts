@@ -41,7 +41,7 @@ export async function runBoot(boot: HTMLElement, label: string, slot: string, al
     mem.innerHTML = 'Memory test    : 65536K <span class="ok">OK</span>';
     await sleep(300);
     await line('');
-    for (const [k, v] of bootDrives) {
+    for (const [k, v] of bootDrives()) {
       if (!alive()) return false;
       const d = await line(`Detecting ${k} ...`, 380);
       d.innerHTML += ` <span class="${v === 'None' ? 'dim' : 'hi'}">${esc(v)}</span>`;

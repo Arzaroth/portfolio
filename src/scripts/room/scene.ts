@@ -3,7 +3,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { fixtures, rack as layout, RACK_UNITS, slotOf, type Server } from '../../data/room';
+import { fixtures, glyphLines, rack as layout, RACK_UNITS, slotOf, type Server } from '../../data/room';
 import { buildCat } from './cat';
 import { buildPlant } from './plant';
 import { FACE_W, FACE_Z, FACES, PORT_X, PX, U, faceTexture, monitor, noteTexture, plasterTexture, skyTexture, woodTexture } from './textures';
@@ -58,6 +58,7 @@ export async function startRoom(root: HTMLElement) {
   const MOBILE = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = need<HTMLCanvasElement>(root, '#rk-canvas');
+  glyphLines.last = Number(root.dataset.lines) || glyphLines.last;
   await Promise.race([
     Promise.all(['800 60px Archivo', '700 50px Caveat', '400 60px Gloock'].map((f) => document.fonts.load(f))).catch(() => {}),
     new Promise((r) => setTimeout(r, 2500)),

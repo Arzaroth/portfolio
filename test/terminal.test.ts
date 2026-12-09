@@ -26,6 +26,30 @@ describe('the terminal', () => {
     expect(res.kind === 'out' && res.html).toContain('tokengauge, tailgauge');
   });
 
+  it('names git on help', () => {
+    const res = run('help', programs);
+    expect(res.kind === 'out' && res.html).toContain('git');
+  });
+
+  it('lists the tag it kept', () => {
+    const res = run('git tag', programs);
+    expect(res.kind === 'out' && res.html).toContain('v0.3.0');
+  });
+
+  it('checks out v0.3.0, and only that', () => {
+    const res = run('git checkout v0.3.0', programs);
+    expect(res.kind === 'out' && res.checkout).toBe('v0.3.0');
+    expect(res.kind === 'out' && res.html).toContain('HEAD is now at 3481f61');
+    const other = run('git checkout <v0.4.0>', programs);
+    expect(other.kind === 'out' && other).toMatchObject({ ok: false, html: "error: pathspec '&lt;v0.4.0&gt;' did not match any file(s) known to git" });
+    expect(other.kind === 'out' && other.checkout).toBeUndefined();
+  });
+
+  it('points at git tag for anything else git', () => {
+    const res = run('git status', programs);
+    expect(res.kind === 'out' && res).toMatchObject({ ok: true, html: expect.stringContaining('git tag') });
+  });
+
   it('clears', () => {
     expect(run('clear', programs)).toEqual({ kind: 'clear' });
   });

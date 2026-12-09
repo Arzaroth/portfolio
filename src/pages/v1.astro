@@ -1,0 +1,61 @@
+---
+import Base from '../v1/layouts/Base.astro';
+import Rack from '../v1/components/Rack.astro';
+import Pane from '../v1/components/Pane.astro';
+import Entry from '../v1/components/Entry.astro';
+import Hello from '../v1/components/Hello.astro';
+import Gauges from '../v1/components/Gauges.astro';
+import Sealed from '../v1/components/Sealed.astro';
+import Ouroboros from '../v1/components/Ouroboros.astro';
+import SelfHosting from '../v1/components/SelfHosting.astro';
+import Contributions from '../v1/components/Contributions.astro';
+import EarlyYears from '../v1/components/EarlyYears.astro';
+import Recomp from '../v1/components/Recomp.astro';
+import { apps, skills, tools, workbench } from '../data/projects';
+---
+
+<Base>
+  <div class="app">
+    <Rack />
+    <main class="stage" id="stage">
+      <Hello />
+      <Pane id="apps" title="Apps people actually use" lede="Built for friends first, then opened up. Each one runs on the rack, or on your phone.">
+        <div class="entries">
+          {apps.map((p, i) => <Entry project={p} k={3 + i} />)}
+        </div>
+      </Pane>
+      <Gauges />
+      <Pane
+        id="tools"
+        title="Around Claude Code"
+        lede="Small tools for the parts of Claude Code that get in the way: sharing a session, moving conversations around. And the skills I use with it every day."
+      >
+        <div class="entries">
+          {[...tools, skills].map((p, i) => <Entry project={p} k={3 + i} />)}
+        </div>
+      </Pane>
+      <Pane id="workshop" title="On the workbench" lede="Not public yet. They will be when they are ready.">
+        <div class="entries">
+          {workbench.map((p, i) => <Entry project={p} k={3 + i} />)}
+        </div>
+      </Pane>
+      <Sealed />
+      <Ouroboros />
+      <SelfHosting />
+      <Contributions />
+      <Recomp />
+      <EarlyYears />
+    </main>
+  </div>
+</Base>
+
+<script>
+  if (window.top !== window.self) {
+    const leave = () => window.parent.postMessage('arzaroth:checkout-head', location.origin);
+    document.querySelector('.brand')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      leave();
+    });
+    addEventListener('keydown', (e) => e.key === 'Escape' && leave());
+  }
+</script>

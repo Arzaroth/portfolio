@@ -282,6 +282,26 @@ test('a terminal prints a sample of the program typed', async ({ page }) => {
   await expect(term.locator('.log')).toBeEmpty();
 });
 
+test('git checkout v0.3.0 boots the rack inside the desktop, and its name leads back', async ({ page }) => {
+  await page.goto('/desktop/#tools');
+  const term = page.locator('#tools .win', { hasText: 'resumove' }).first();
+  const cli = term.locator('.cli');
+  await cli.fill('git tag');
+  await cli.press('Enter');
+  await expect(term.locator('.log .out').last()).toContainText('v0.3.0');
+  await cli.fill('git checkout v0.3.0');
+  await cli.press('Enter');
+  await expect(term.locator('.log .out').last()).toContainText('HEAD is now at 3481f61');
+  const frame = page.locator('.v1-frame');
+  await expect(frame).toBeVisible();
+  const v1 = page.frameLocator('.v1-frame');
+  await expect(v1.locator('#about')).toBeVisible();
+  await expect(v1.locator('#ps2')).toBeAttached();
+  await v1.getByRole('link', { name: 'Back to the desktop' }).click();
+  await expect(frame).toBeHidden();
+  await expect(page.locator('#tools')).toHaveClass(/\bon\b/);
+});
+
 test('the rack in fastfetch has a unit per workspace, in its colour', async ({ page }) => {
   await page.goto('/desktop/');
   const units = page.locator('#about .fetch svg rect[rx="1.5"]');

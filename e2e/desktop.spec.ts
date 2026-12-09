@@ -18,9 +18,9 @@ const settled = (page: Page) =>
 async function openAll(page: Page) {
   if (!(await page.locator('.steps').isVisible())) return;
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-  const left = (await page.locator('.steps i').count()) - (await page.locator('.steps i.on').count());
-  for (let i = 0; i < left; i++) await page.keyboard.press('j');
-  await expect(page.locator('.ws.on > .win.pane-hidden')).toHaveCount(0);
+  const hidden = page.locator('.ws.on > .win.pane-hidden');
+  for (let i = 0; i < 40 && (await hidden.count()) > 0; i++) await page.keyboard.press('j');
+  await expect(hidden).toHaveCount(0);
 }
 
 const wheel = (page: Page, events: [number, number][], over = '.bar') =>

@@ -310,7 +310,7 @@ export async function startRoom(root: HTMLElement) {
   });
 
   await pause();
-  const { cat, tick: catTick } = buildCat(SOFT ? 0 : MOBILE ? 12 : 22);
+  const { cat, tick: catTick, thin: catThin } = buildCat(SOFT ? 0 : MOBILE ? 12 : 22);
   cat.position.set(-0.02, rackTop, 0.12);
   cat.rotation.y = -1.0;
   scene.add(cat);
@@ -623,9 +623,10 @@ export async function startRoom(root: HTMLElement) {
   let frames = 0;
   let slow = 0;
   let sampleStart = 0;
-  let quality = 2;
+  let quality = 3;
   const degrade = () => {
-    if (quality === 2) {
+    if (quality === 3) catThin();
+    else if (quality === 2) {
       pr = 1;
       resize();
     } else if (quality === 1) bloom.enabled = false;

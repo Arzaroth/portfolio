@@ -1,13 +1,24 @@
-export type Outcome = { kind: 'clear' } | { kind: 'out'; cmd: string; html: string; ok: boolean; known?: string };
+export type Outcome = { kind: 'clear' } | { kind: 'out'; cmd: string; html: string; ok: boolean; known?: string; checkout?: string };
 
 export const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
+const KEPT = { tag: 'v0.3.0', head: '3481f61 [master] chore(release): 0.3.0', what: 'the rack, before this desktop' };
+
+function git(cmd: string, [sub, ref]: string[]): Outcome {
+  if (sub === 'tag') return { kind: 'out', cmd, html: `${KEPT.tag}  <span class="o-d">${KEPT.what}</span>`, ok: true };
+  if (sub === 'checkout' && ref === KEPT.tag)
+    return { kind: 'out', cmd, html: `<span class="o-d">Note: switching to '${KEPT.tag}'.</span>\nHEAD is now at ${KEPT.head}`, ok: true, checkout: KEPT.tag };
+  if (sub === 'checkout' && ref) return { kind: 'out', cmd, html: `error: pathspec '${esc(ref)}' did not match any file(s) known to git`, ok: false };
+  return { kind: 'out', cmd, html: '<span class="o-d">try git tag, then git checkout one of them</span>', ok: true };
+}
+
 export function run(line: string, programs: string[]): Outcome {
   const cmd = line.trim();
-  const [name] = cmd.split(/\s+/);
+  const [name, ...args] = cmd.split(/\s+/);
   if (!cmd) return { kind: 'out', cmd, html: '', ok: true };
   if (name === 'clear') return { kind: 'clear' };
-  if (name === 'help') return { kind: 'out', cmd, html: `<span class="o-d">try</span> ${programs.join(', ')}<span class="o-d">, or clear</span>`, ok: true };
+  if (name === 'help') return { kind: 'out', cmd, html: `<span class="o-d">try</span> ${programs.join(', ')}<span class="o-d">,</span> git<span class="o-d">, or clear</span>`, ok: true };
+  if (name === 'git') return git(cmd, args);
   if (name === 'whoami') return { kind: 'out', cmd, html: 'arzaroth', ok: true };
   if (programs.includes(name)) return { kind: 'out', cmd, html: '', ok: true, known: name };
   return { kind: 'out', cmd, html: `zsh: command not found: ${esc(name)}`, ok: false };
@@ -70,6 +81,7 @@ function wire(term: HTMLElement) {
     input.value = '';
     if (res.kind === 'clear') return log.replaceChildren();
     print(res.cmd, res.known ? templates.get(res.known)!.content.cloneNode(true) : res.html, res.ok);
+    if (res.checkout) dispatchEvent(new CustomEvent('arzaroth:checkout', { detail: res.checkout }));
   });
 
   term.addEventListener('click', (e) => {

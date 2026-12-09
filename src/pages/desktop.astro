@@ -43,6 +43,7 @@ const fonts =
     <Contributions />
     <EarlyYears />
   </main>
+  <iframe class="v1-frame" title="v0.3.0, the rack" hidden></iframe>
 </Base>
 
 <script>
@@ -51,6 +52,31 @@ const fonts =
 
   initTerminals();
   initDesktop();
+
+  const v1 = document.querySelector<HTMLIFrameElement>('.v1-frame')!;
+  let back: HTMLElement | null = null;
+  addEventListener('arzaroth:checkout', () => {
+    back = document.activeElement as HTMLElement | null;
+    v1.addEventListener(
+      'load',
+      () => {
+        v1.classList.add('on');
+        v1.contentWindow?.focus();
+      },
+      { once: true },
+    );
+    v1.hidden = false;
+    v1.src = '/v1/';
+  });
+  addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.data !== 'arzaroth:checkout-head') return;
+    v1.classList.remove('on');
+    setTimeout(() => {
+      v1.hidden = true;
+      v1.removeAttribute('src');
+      back?.focus();
+    }, 450);
+  });
 
   if (window.top !== window.self)
     document.querySelector('.bar .logo')?.addEventListener('click', (e) => {

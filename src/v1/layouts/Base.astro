@@ -30,7 +30,7 @@ const {
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex" />
-    <script is:inline>if (window.top === window.self && !navigator.webdriver) location.replace('/');</script>
+    <script is:inline>if (window.top !== window.self) document.documentElement.classList.add('framed'); else if (!navigator.webdriver) location.replace('/');</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

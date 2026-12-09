@@ -606,7 +606,7 @@ export async function startRoom(root: HTMLElement) {
 
   await pause();
   renderer.setRenderTarget(LITE ? null : composer.readBuffer);
-  await renderer.compileAsync(scene, camera);
+  await Promise.race([renderer.compileAsync(scene, camera), new Promise((r) => setTimeout(r, 4000))]);
   renderer.setRenderTarget(null);
   const textures = new Set<THREE.Texture>();
   scene.traverse((o) => {

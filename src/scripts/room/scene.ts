@@ -37,6 +37,8 @@ interface View {
 
 const VIEW_KEYS = ['yaw', 'pitch', 'r', 'tx', 'ty', 'tz'] as const;
 
+const pause = () => new Promise<void>((r) => setTimeout(r, 0));
+
 const need = <T extends Element>(root: ParentNode, sel: string) => {
   const el = root.querySelector<T>(sel);
   if (!el) throw new Error(`missing ${sel}`);
@@ -217,6 +219,7 @@ export async function startRoom(root: HTMLElement) {
       o.userData.pick = tag;
     });
     servers.push(sv);
+    if (servers.length % 6 === 0) await pause();
   }
 
   const sw = servers.find((x) => x.id === 'switch');
@@ -296,6 +299,7 @@ export async function startRoom(root: HTMLElement) {
   add(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 12), black, 0, 0.22, 0, chair);
   add(new THREE.CylinderGeometry(0.26, 0.26, 0.025, 5), black, 0, 0.03, 0, chair);
 
+  await pause();
   const plant = buildPlant();
   plant.position.set(1.02, 0, 0.5);
   plant.scale.setScalar(1.35);
@@ -305,7 +309,8 @@ export async function startRoom(root: HTMLElement) {
     o.userData.pick = plantTag;
   });
 
-  const { cat, tick: catTick } = buildCat(SOFT ? 0 : MOBILE ? 12 : 22);
+  await pause();
+  const { cat, tick: catTick, thin: catThin } = buildCat(SOFT ? 0 : 12);
   cat.position.set(-0.02, rackTop, 0.12);
   cat.rotation.y = -1.0;
   scene.add(cat);
@@ -340,6 +345,9 @@ export async function startRoom(root: HTMLElement) {
     glassMat.map = night ? skyNight : skyDay;
     glassMat.needsUpdate = true;
     ledGlow.intensity = night ? 0.25 : 0;
+    sun.shadow.autoUpdate = !night;
+    lampLight.shadow.autoUpdate = night;
+    sun.shadow.needsUpdate = lampLight.shadow.needsUpdate = true;
     shadowDirty = 3;
   };
   applySky();
@@ -510,6 +518,7 @@ export async function startRoom(root: HTMLElement) {
       runBoot(boot, sv.s.label ?? sv.id, `slot ${slotOf(sv.s)}, ${sv.s.height}U`, () => run === bootRun).then((done) => {
         if (done && run === bootRun) openDesktop(run);
       });
+      setTimeout(() => run === bootRun && (away = true), reduce ? 20 : 500);
     }, reduce ? 0 : 2100);
   };
   const splash = need<HTMLElement>(root, '.rk-splash');
@@ -595,6 +604,20 @@ export async function startRoom(root: HTMLElement) {
     }
   });
 
+  await pause();
+  renderer.setRenderTarget(LITE ? null : composer.readBuffer);
+  await Promise.race([renderer.compileAsync(scene, camera), new Promise((r) => setTimeout(r, 4000))]);
+  renderer.setRenderTarget(null);
+  const textures = new Set<THREE.Texture>();
+  scene.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    for (const m of [o.material].flat() as THREE.MeshStandardMaterial[]) for (const t of [m.map, m.emissiveMap, m.bumpMap]) if (t) textures.add(t);
+  });
+  for (const t of textures) {
+    renderer.initTexture(t);
+    await pause();
+  }
+
   need<HTMLElement>(root, '.rk-loading').remove();
 
   const t0 = performance.now();
@@ -604,9 +627,10 @@ export async function startRoom(root: HTMLElement) {
   let frames = 0;
   let slow = 0;
   let sampleStart = 0;
-  let quality = 2;
+  let quality = 3;
   const degrade = () => {
-    if (quality === 2) {
+    if (quality === 3) catThin();
+    else if (quality === 2) {
       pr = 1;
       resize();
     } else if (quality === 1) bloom.enabled = false;
@@ -630,7 +654,7 @@ export async function startRoom(root: HTMLElement) {
       frames++;
       if (now - lastDraw > 26) slow++;
       if (now - sampleStart > 1500) {
-        if (frames > 20 && slow / frames > 0.5) degrade();
+        if (frames >= 6 && slow / frames > 0.5) degrade();
         frames = slow = 0;
         sampleStart = now;
       }
@@ -669,8 +693,8 @@ export async function startRoom(root: HTMLElement) {
     }
     if (!reduce) catTick(t);
     const before = performance.now();
-    if (bloom.enabled) composer.render();
-    else renderer.render(scene, camera);
+    if (LITE) renderer.render(scene, camera);
+    else composer.render();
     cost = cost * 0.7 + (performance.now() - before) * 0.3;
     const a = selected && !narrow() ? anchorFor(selected) : null;
     if (a) {

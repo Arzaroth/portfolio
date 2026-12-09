@@ -31,17 +31,20 @@ const COAT: Record<Mode, string> = {
     c = mix(mix(ginger, dark, clamp(st * 0.8 + dorsal * 0.55, 0.0, 0.9)), cream, cr);`,
 };
 
-function furMat(mode: Mode, shells: number, len: number) {
+type Layers = { value: number };
+
+function furMat(mode: Mode, layers: Layers | null, len: number) {
   const m = new THREE.MeshStandardMaterial({ roughness: 0.88, metalness: 0 });
-  m.customProgramCacheKey = () => `fur-${mode}-${shells}-${len}`;
+  m.customProgramCacheKey = () => `fur-${mode}-${layers ? 'shells' : 'base'}-${len}`;
   m.onBeforeCompile = (sh) => {
+    if (layers) sh.uniforms.furLayers = layers;
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vFur;\nvarying float vH;')
+      .replace('#include <common>', '#include <common>\nuniform float furLayers;\nvarying vec3 vFur;\nvarying float vH;')
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
         vFur = position;
-        float h = ${shells ? `float(gl_InstanceID + 1) / ${shells}.0` : '0.0'};
+        float h = ${layers ? 'float(gl_InstanceID + 1) / furLayers' : '0.0'};
         vH = h;
         float L = ${len.toFixed(4)} * ${mode === 'head' ? 'mix(1.0, 0.22, smoothstep(0.175, 0.2, position.x))' : '1.0'};
         transformed += normalize(normal) * h * L;
@@ -70,19 +73,22 @@ function furMat(mode: Mode, shells: number, len: number) {
   return m;
 }
 
-function furred(geo: THREE.BufferGeometry, mode: Mode, shells: number, len: number) {
+function furred(geo: THREE.BufferGeometry, mode: Mode, shells: number, len: number, coats: [THREE.InstancedMesh, Layers][]) {
   const g = new THREE.Group();
-  const base = new THREE.Mesh(geo, furMat(mode, 0, len));
+  const base = new THREE.Mesh(geo, furMat(mode, null, len));
   base.castShadow = true;
   base.receiveShadow = true;
   g.add(base);
   if (shells) {
-    const inst = new THREE.InstancedMesh(geo, furMat(mode, shells, len), shells);
+    const layers = { value: shells };
+    const inst = new THREE.InstancedMesh(geo, furMat(mode, layers, len), shells);
     const I = new THREE.Matrix4();
     for (let i = 0; i < shells; i++) inst.setMatrixAt(i, I);
+    inst.computeBoundingSphere();
+    inst.boundingSphere!.radius += len;
     inst.receiveShadow = true;
     inst.raycast = () => {};
-    inst.frustumCulled = false;
+    coats.push([inst, layers]);
     g.add(inst);
   }
   return { group: g, base };
@@ -118,13 +124,12 @@ function metaGeo(balls: Ball[], res: number, half: number, center: [number, numb
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
-  geo.computeBoundingSphere();
-  geo.computeBoundingBox();
   mc.geometry.dispose();
   return geo;
 }
 
 export function buildCat(shells: number) {
+  const coats: [THREE.InstancedMesh, Layers][] = [];
   const cat = new THREE.Group();
   const breathe = new THREE.Group();
   cat.add(breathe);
@@ -143,7 +148,7 @@ export function buildCat(shells: number) {
     0.24,
     [-0.02, 0.15, 0],
   );
-  breathe.add(furred(bodyGeo, 'body', shells, 0.012).group);
+  breathe.add(furred(bodyGeo, 'body', shells, 0.012, coats).group);
 
   const HC = new THREE.Vector3(0.165, 0.188, 0);
   const headGeo = metaGeo(
@@ -159,7 +164,7 @@ export function buildCat(shells: number) {
     0.09,
     [0.17, 0.18, 0],
   );
-  const head = furred(headGeo, 'head', shells, 0.008);
+  const head = furred(headGeo, 'head', shells, 0.008, coats);
   breathe.add(head.group);
   const ray = new THREE.Raycaster();
   const hit = (dir: [number, number, number], lift = 0.0015) => {
@@ -199,7 +204,7 @@ export function buildCat(shells: number) {
     }
   }
   tgeo.computeVertexNormals();
-  breathe.add(furred(tgeo, 'tail', shells, 0.009).group);
+  breathe.add(furred(tgeo, 'tail', shells, 0.009, coats).group);
 
   const earGeo = new THREE.ConeGeometry(0.027, 0.052, 24, 4);
   earGeo.scale(1, 1, 0.38);
@@ -219,7 +224,7 @@ export function buildCat(shells: number) {
     pivot.position.copy(base);
     pivot.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
     pivot.rotateY(sg * -0.35);
-    const ear = furred(earGeo, 'ear', Math.round(shells / 2), 0.004).group;
+    const ear = furred(earGeo, 'ear', Math.round(shells / 2), 0.004, coats).group;
     ear.add(new THREE.Mesh(innerGeo, pink));
     pivot.add(ear);
     breathe.add(pivot);
@@ -263,5 +268,8 @@ export function buildCat(shells: number) {
       e.rotation.x = i === which ? -tw : 0;
     });
   };
-  return { cat, tick };
+  const thin = () => {
+    for (const [mesh, layers] of coats) mesh.count = layers.value = Math.max(1, Math.ceil(mesh.count / 2));
+  };
+  return { cat, tick, thin };
 }

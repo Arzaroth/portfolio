@@ -17,11 +17,14 @@ const canvasTexture = (w: number, h: number, draw: (x: CanvasRenderingContext2D)
 };
 
 const speckle = (x: CanvasRenderingContext2D, w: number, h: number, n: number, rgb: string, alpha: number, size: number) => {
+  x.save();
+  x.fillStyle = `rgb(${rgb})`;
   for (let i = 0; i < n; i++) {
-    x.fillStyle = `rgba(${rgb},${Math.random() * alpha})`;
+    x.globalAlpha = Math.random() * alpha;
     const r = Math.random() * size;
     x.fillRect(Math.random() * w, Math.random() * h, r, r);
   }
+  x.restore();
 };
 
 const terracotta = () =>

@@ -1,0 +1,24 @@
+---
+import Pane from './Pane.astro';
+import Entry from './Entry.astro';
+import { recomp } from '../../data/projects';
+
+const ext = { target: '_blank', rel: 'noopener' };
+---
+
+<Pane id="ps2" title="PlayStation 2, natively" lede={recomp.lede}>
+  <div class="entries">
+    {
+      recomp.ports.map((p, i) => (
+        <Entry
+          project={{ name: p.name, description: `${p.disc}. ${p.description}`, meta: `${p.status}, ${p.tags.join(', ')}`, links: [{ label: 'Source', href: p.href }] }}
+          k={3 + i}
+        />
+      ))
+    }
+  </div>
+  <p class="rv" style={`--k:${3 + recomp.ports.length}`}>
+    With <a href={recomp.group.href} {...ext}>{recomp.group.name}</a>, built on <a href={recomp.engine.href} {...ext}>{recomp.engine.name}</a>. Progress on
+    <a href={recomp.watcher.href} {...ext}>{recomp.watcher.name}</a>.
+  </p>
+</Pane>

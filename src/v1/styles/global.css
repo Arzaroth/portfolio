@@ -23,6 +23,7 @@
   --c-grey: #7d8694;
   --c-violet: #7446e0;
   --c-slate: #4a515c;
+  --c-pink: #d0457a;
   --led: #37e07a;
   --led-old: #ffd02a;
   --led-dark: #2a2f37;
@@ -55,6 +56,7 @@
     --c-grey: #9aa3b1;
     --c-violet: #a98bff;
     --c-slate: #8a93a1;
+    --c-pink: #ff7fae;
   }
 }
 :root[data-theme="dark"] {
@@ -80,6 +82,7 @@
   --c-grey: #9aa3b1;
   --c-violet: #a98bff;
   --c-slate: #8a93a1;
+  --c-pink: #ff7fae;
 }
 
 * { box-sizing: border-box; }

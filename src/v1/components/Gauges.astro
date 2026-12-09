@@ -1,7 +1,7 @@
 ---
 import Pane from './Pane.astro';
 import Entry from './Entry.astro';
-import { gauges, selvedge, codegauge } from '../../data/projects';
+import { gauges, selvedge, codegauge, smith, wyrmyon } from '../../data/projects';
 ---
 
 <Pane
@@ -30,4 +30,6 @@ import { gauges, selvedge, codegauge } from '../../data/projects';
     </div>
   </div>
   <Entry project={codegauge} k={7} class="aside-gauge" />
+  <Entry project={smith} k={8} class="aside-gauge" />
+  <Entry project={wyrmyon} k={9} class="aside-gauge" />
 </Pane>

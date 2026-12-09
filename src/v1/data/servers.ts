@@ -1,4 +1,4 @@
-export type Color = 'cyan' | 'blue' | 'yellow' | 'green' | 'red' | 'magenta' | 'orange' | 'grey' | 'violet' | 'slate';
+export type Color = 'cyan' | 'blue' | 'yellow' | 'green' | 'red' | 'magenta' | 'orange' | 'grey' | 'violet' | 'slate' | 'pink';
 
 export interface Server {
   id: string;
@@ -17,13 +17,14 @@ export const RACK_UNITS = 42;
 export const servers: Server[] = [
   { id: 'about', name: 'Hello', top: 42, height: 2, color: 'cyan', ports: 2, blurb: '' },
   { id: 'apps', name: 'Apps', top: 39, height: 3, color: 'blue', ports: 4, blurb: 'Nostragoalus, La Coincherie, Yaek, BlosSom' },
-  { id: 'gauges', name: 'Gauges', top: 35, height: 2, color: 'yellow', ports: 3, blurb: 'Desktop panels, remuda, and the crate they share' },
-  { id: 'tools', name: 'Claude Code', top: 32, height: 2, color: 'violet', ports: 4, blurb: 'c2c-conv, resumove, t3cc' },
+  { id: 'gauges', name: 'Gauges', top: 35, height: 2, color: 'yellow', ports: 3, blurb: 'Desktop panels, remuda, the crate they share, and the toolbox' },
+  { id: 'tools', name: 'Claude Code', top: 32, height: 2, color: 'violet', ports: 4, blurb: 'c2c-conv, resumove, t3cc, skills' },
   { id: 'workshop', name: 'Workbench', top: 29, height: 2, color: 'green', ports: 3, blurb: 'Tacite, Pouce Vert, Sheaf' },
   { id: 'sealed', name: 'Under wraps', top: 26, height: 2, color: 'slate', ports: 2, blurb: 'Two names, nothing more', darkLed: true },
   { id: 'ouroboros', name: 'ouroboros', top: 23, height: 4, color: 'red', ports: 6, blurb: 'Eight lines of Python that kept growing' },
   { id: 'selfhosted', name: 'Self-hosting', top: 18, height: 3, color: 'magenta', ports: 4, blurb: 'What runs on the rack' },
   { id: 'contributions', name: 'Contributions', top: 14, height: 2, color: 'orange', ports: 3, blurb: "Friends' projects, and patches sent upstream" },
+  { id: 'ps2', name: 'PS2 ports', top: 11, height: 3, color: 'pink', ports: 4, blurb: 'PlayStation 2 games, recompiled to native programs' },
   { id: 'archive', name: 'Early years', top: 5, height: 4, color: 'grey', ports: 3, blurb: '2014 onwards, ponies included', oldLed: true },
 ];
 

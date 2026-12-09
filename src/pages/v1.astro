@@ -10,7 +10,8 @@ import Ouroboros from '../v1/components/Ouroboros.astro';
 import SelfHosting from '../v1/components/SelfHosting.astro';
 import Contributions from '../v1/components/Contributions.astro';
 import EarlyYears from '../v1/components/EarlyYears.astro';
-import { apps, tools, workbench } from '../data/projects';
+import Recomp from '../v1/components/Recomp.astro';
+import { apps, skills, tools, workbench } from '../data/projects';
 ---
 
 <Base>
@@ -27,10 +28,10 @@ import { apps, tools, workbench } from '../data/projects';
       <Pane
         id="tools"
         title="Around Claude Code"
-        lede="Small tools for the parts of Claude Code that get in the way: sharing a session, moving conversations around."
+        lede="Small tools for the parts of Claude Code that get in the way: sharing a session, moving conversations around. And the skills I use with it every day."
       >
         <div class="entries">
-          {tools.map((p, i) => <Entry project={p} k={3 + i} />)}
+          {[...tools, skills].map((p, i) => <Entry project={p} k={3 + i} />)}
         </div>
       </Pane>
       <Pane id="workshop" title="On the workbench" lede="Not public yet. They will be when they are ready.">
@@ -42,6 +43,7 @@ import { apps, tools, workbench } from '../data/projects';
       <Ouroboros />
       <SelfHosting />
       <Contributions />
+      <Recomp />
       <EarlyYears />
     </main>
   </div>

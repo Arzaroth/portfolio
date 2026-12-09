@@ -310,7 +310,7 @@ export async function startRoom(root: HTMLElement) {
   });
 
   await pause();
-  const { cat, tick: catTick, thin: catThin } = buildCat(SOFT ? 0 : MOBILE ? 12 : 22);
+  const { cat, tick: catTick, thin: catThin } = buildCat(SOFT ? 0 : 12);
   cat.position.set(-0.02, rackTop, 0.12);
   cat.rotation.y = -1.0;
   scene.add(cat);

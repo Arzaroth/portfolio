@@ -669,8 +669,8 @@ export async function startRoom(root: HTMLElement) {
     }
     if (!reduce) catTick(t);
     const before = performance.now();
-    if (bloom.enabled) composer.render();
-    else renderer.render(scene, camera);
+    if (LITE) renderer.render(scene, camera);
+    else composer.render();
     cost = cost * 0.7 + (performance.now() - before) * 0.3;
     const a = selected && !narrow() ? anchorFor(selected) : null;
     if (a) {

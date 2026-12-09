@@ -650,7 +650,7 @@ export async function startRoom(root: HTMLElement) {
       frames++;
       if (now - lastDraw > 26) slow++;
       if (now - sampleStart > 1500) {
-        if (frames > 20 && slow / frames > 0.5) degrade();
+        if (frames >= 6 && slow / frames > 0.5) degrade();
         frames = slow = 0;
         sampleStart = now;
       }

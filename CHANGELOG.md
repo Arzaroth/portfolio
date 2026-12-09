@@ -10,6 +10,8 @@ CI and refuses a version with no dated section here.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-10
+
 ### Added
 
 - `git checkout v0.3.0` in any terminal on the desktop boots the design before it, the flat
@@ -231,7 +233,8 @@ CI and refuses a version with no dated section here.
   desktop and a phone browser.
 - `tools/deploy.sh` publishes `dist/` to arzaroth.com.
 
-[Unreleased]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.9.1...HEAD
+[Unreleased]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.10.0...HEAD
+[0.10.0]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.9.1...v0.10.0
 [0.9.1]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.9.0...v0.9.1
 [0.9.0]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.8.0...v0.9.0
 [0.8.0]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.7.0...v0.8.0

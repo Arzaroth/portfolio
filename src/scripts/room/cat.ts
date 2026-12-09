@@ -80,9 +80,10 @@ function furred(geo: THREE.BufferGeometry, mode: Mode, shells: number, len: numb
     const inst = new THREE.InstancedMesh(geo, furMat(mode, shells, len), shells);
     const I = new THREE.Matrix4();
     for (let i = 0; i < shells; i++) inst.setMatrixAt(i, I);
+    inst.computeBoundingSphere();
+    inst.boundingSphere!.radius += len;
     inst.receiveShadow = true;
     inst.raycast = () => {};
-    inst.frustumCulled = false;
     g.add(inst);
   }
   return { group: g, base };

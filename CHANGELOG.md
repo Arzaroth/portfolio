@@ -10,6 +10,25 @@ CI and refuses a version with no dated section here.
 
 ## [Unreleased]
 
+### Fixed
+
+- The room no longer freezes the page while it powers on, and the first server pulled out
+  no longer stutters: the room builds in steps, its shaders compile in parallel and its
+  textures upload before the first frame. On a laptop the longest freeze went from over a
+  second to about a tenth of one.
+- A slow machine lowers the room's quality without a pause: dropping bloom used to
+  recompile every shader. Machines drawing under 13 frames a second lower it too, where
+  they used to be left as they were.
+- The room stops drawing once the boot screens cover it, so the boot no longer crawls on a
+  slow machine.
+
+### Changed
+
+- The cat's fur has twelve layers on every screen, as on phones, is skipped when the cat is
+  out of view, and is the first thing a slow machine thins out. It was most of what the
+  GPU drew each frame.
+- Only the light that is on redraws its shadow when a server moves.
+
 ## [0.9.1] - 2026-11-12
 
 ### Fixed

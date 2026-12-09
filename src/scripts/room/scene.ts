@@ -518,6 +518,7 @@ export async function startRoom(root: HTMLElement) {
       runBoot(boot, sv.s.label ?? sv.id, `slot ${slotOf(sv.s)}, ${sv.s.height}U`, () => run === bootRun).then((done) => {
         if (done && run === bootRun) openDesktop(run);
       });
+      setTimeout(() => run === bootRun && (away = true), reduce ? 20 : 500);
     }, reduce ? 0 : 2100);
   };
   const splash = need<HTMLElement>(root, '.rk-splash');

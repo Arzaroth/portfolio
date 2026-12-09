@@ -302,10 +302,12 @@ export const plasterTexture = () =>
       x.fillStyle = '#3a6560';
       x.fillRect(0, 0, 512, 512);
       for (let i = 0; i < 9000; i++) {
-        x.fillStyle = `rgba(${Math.random() < 0.5 ? '0,0,0' : '255,255,255'},${Math.random() * 0.05})`;
+        x.fillStyle = Math.random() < 0.5 ? '#000' : '#fff';
+        x.globalAlpha = Math.random() * 0.05;
         const r = Math.random() * 6;
         x.fillRect(Math.random() * 512, Math.random() * 512, r, r);
       }
+      x.globalAlpha = 1;
     },
     [4, 2],
   );

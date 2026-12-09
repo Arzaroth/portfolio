@@ -1,19 +1,11 @@
 ---
 import Workspace from './Workspace.astro';
 import Window from './Window.astro';
-import { friends, upstream, friendHref } from '../data/projects';
-import { friendLabel, loadContributions, upstreamRows } from '../scripts/contributions';
+import { friendHref } from '../data/projects';
+import { live } from '../data/live';
+import { friendLabel, upstreamRows } from '../scripts/contributions';
 
-async function buildContributions() {
-  try {
-    return await loadContributions();
-  } catch (err) {
-    console.warn(`contributions: could not reach GitHub (${err}), using the counts in projects.ts`);
-    return { friends, upstream };
-  }
-}
-
-const latest = await buildContributions();
+const latest = await live();
 const fmt = (n: number) => n.toLocaleString('en-US');
 ---
 
@@ -36,7 +28,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
   <Window kind="files" title="~/upstream">
     <div class="main">
       <h3>Sent upstream</h3>
-      <ul class="rows cols upstream" set:html={upstreamRows(latest.upstream.length ? latest.upstream : upstream)} />
+      <ul class="rows cols upstream" set:html={upstreamRows(latest.upstream)} />
     </div>
   </Window>
 </Workspace>

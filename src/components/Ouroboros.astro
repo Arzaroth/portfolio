@@ -3,22 +3,11 @@ import Workspace from './Workspace.astro';
 import Window from './Window.astro';
 import Icon from './Icon.astro';
 import { ouroboros } from '../data/projects';
-import { latestLines } from '../scripts/ouroboros';
+import { live } from '../data/live';
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 
-async function buildLines() {
-  try {
-    const lines = await latestLines();
-    if (lines === undefined) throw new Error('no LOC line in the release notes');
-    return lines;
-  } catch (err) {
-    console.warn(`ouroboros: could not read the latest release (${err}), using ${ouroboros.lastKnownLines}`);
-    return ouroboros.lastKnownLines;
-  }
-}
-
-const lines = await buildLines();
+const { lines } = await live();
 
 const tints = ['#ec8ba1', '#ef949a', '#f19c90', '#f3a46f', '#efb06c', '#ebba6b', '#e9c46b', '#e9c46b'];
 const R = 92;

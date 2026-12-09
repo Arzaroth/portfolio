@@ -48,3 +48,14 @@ import { apps, skills, tools, workbench } from '../data/projects';
     </main>
   </div>
 </Base>
+
+<script>
+  if (window.top !== window.self) {
+    const leave = () => window.parent.postMessage('arzaroth:checkout-head', location.origin);
+    document.querySelector('.brand')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      leave();
+    });
+    addEventListener('keydown', (e) => e.key === 'Escape' && leave());
+  }
+</script>

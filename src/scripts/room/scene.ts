@@ -345,6 +345,9 @@ export async function startRoom(root: HTMLElement) {
     glassMat.map = night ? skyNight : skyDay;
     glassMat.needsUpdate = true;
     ledGlow.intensity = night ? 0.25 : 0;
+    sun.shadow.autoUpdate = !night;
+    lampLight.shadow.autoUpdate = night;
+    sun.shadow.needsUpdate = lampLight.shadow.needsUpdate = true;
     shadowDirty = 3;
   };
   applySky();

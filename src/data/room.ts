@@ -23,6 +23,7 @@ import {
   type Link,
   type Project,
 } from './projects';
+import type { Live } from './live';
 
 export const RACK_UNITS = 42;
 
@@ -209,7 +210,9 @@ const projectCard = (id: string, p: Project): Card => ({
   links: p.links,
 });
 
-const special: Record<string, Card> = {
+const still: Live = { lines: ouroboros.lastKnownLines, friends, upstream };
+
+const special = (l: Live): Record<string, Card> => ({
   bozos: {
     id: 'bozos',
     name: 'The Bozos',
@@ -230,7 +233,7 @@ const special: Record<string, Card> = {
     id: 'ouroboros',
     name: 'ouroboros',
     icon: '/icons/ouroboros.svg',
-    sub: `${ouroboros.lastKnownLines.toLocaleString('en-US')} lines, from ${ouroboros.firstLines}`,
+    sub: `${l.lines.toLocaleString('en-US')} lines, from ${ouroboros.firstLines}`,
     paragraphs: [ouroboros.lede],
     rows: ouroboros.tiers.map(([title, note]) => ({ title, note })),
     ordered: true,
@@ -255,10 +258,10 @@ const special: Record<string, Card> = {
     name: 'Upstream',
     sub: 'Pull requests to other projects',
     paragraphs: [],
-    rows: upstream.map((u) => ({ title: u.name, href: upstreamHref(u), aside: u.when })),
+    rows: l.upstream.map((u) => ({ title: u.name, href: upstreamHref(u), aside: u.when })),
     extra: {
       lead: "And friends' projects, where most of my time goes:",
-      rows: friends.map((f) => ({ title: f.name, href: friendHref(f), aside: `${f.count.toLocaleString('en-US')} ${friendUnit(f)}` })),
+      rows: l.friends.map((f) => ({ title: f.name, href: friendHref(f), aside: `${f.count.toLocaleString('en-US')} ${friendUnit(f)}` })),
     },
   },
   archive: {
@@ -281,20 +284,24 @@ const special: Record<string, Card> = {
     sub: 'Not a project',
     paragraphs: ['Sleeps on the warmest machine in the house, which is this one. Does not take pull requests.'],
   },
-};
+});
 
-export const cardOf = (id: string): Card => {
+export const cardOf = (id: string, l: Live = still): Card => {
   const p = projects[id];
   if (p) return projectCard(id, p);
-  const c = special[id];
+  const c = special(l)[id];
   if (!c) throw new Error(`no card for ${id}`);
   return c;
 };
 
-export const cards: Card[] = pickable.map(cardOf);
+export const cardsFor = (l: Live): Card[] => pickable.map((id) => cardOf(id, l));
 
-export const bootDrives: [string, string][] = [
-  ['Primary master  ', `ouroboros, ${ouroboros.lastKnownLines.toLocaleString('en-US')} lines`],
+export const cards = cardsFor(still);
+
+export const glyphLines = { first: ouroboros.firstLines, last: ouroboros.lastKnownLines };
+
+export const bootDrives = (): [string, string][] => [
+  ['Primary master  ', `ouroboros, ${glyphLines.last.toLocaleString('en-US')} lines`],
   ['Primary slave   ', `${recomp.ports[0].disc}, ${recomp.ports[0].name}`],
   ['Secondary master', `selvedge, ${selvedge.saved} lighter`],
   ['Secondary slave ', 'None'],
@@ -307,4 +314,3 @@ export const bootServices = [
 ].map(([n]) => n);
 
 export const discs = recomp.ports.map((p) => p.disc);
-export const glyphLines = { first: ouroboros.firstLines, last: ouroboros.lastKnownLines };

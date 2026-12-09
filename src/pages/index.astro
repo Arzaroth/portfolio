@@ -2,15 +2,19 @@
 import Base from '../layouts/Base.astro';
 import RoomCard from '../components/RoomCard.astro';
 import { elsewhere } from '../data/projects';
-import { cards, labelOf, pickable } from '../data/room';
+import { cardsFor, labelOf, pickable } from '../data/room';
+import { live } from '../data/live';
 import '../styles/room.css';
+
+const latest = await live();
+const cards = cardsFor(latest);
 
 const fonts =
   'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Gloock&family=VT323&family=Caveat:wght@700&display=swap';
 ---
 
 <Base fonts={fonts} colorScheme="light dark" themeColor="#16302e">
-  <main id="rack">
+  <main id="rack" data-lines={latest.lines}>
     <script is:inline>document.getElementById('rack').classList.add('live');</script>
     <canvas id="rk-canvas" aria-label="A 42U server rack standing in a living room, lit by a floor lamp at night. Each server is one project."></canvas>
     <div class="rk-shade"></div>

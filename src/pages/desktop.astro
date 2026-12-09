@@ -55,7 +55,9 @@ const fonts =
 
   const v1 = document.querySelector<HTMLIFrameElement>('.v1-frame')!;
   let back: HTMLElement | null = null;
+  let closing = 0;
   addEventListener('arzaroth:checkout', () => {
+    clearTimeout(closing);
     back = document.activeElement as HTMLElement | null;
     v1.addEventListener(
       'load',
@@ -71,7 +73,7 @@ const fonts =
   addEventListener('message', (e) => {
     if (e.origin !== location.origin || e.data !== 'arzaroth:checkout-head') return;
     v1.classList.remove('on');
-    setTimeout(() => {
+    closing = window.setTimeout(() => {
       v1.hidden = true;
       v1.removeAttribute('src');
       back?.focus();

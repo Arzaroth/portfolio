@@ -4,7 +4,12 @@ Arzaroth's page at [arzaroth.com](https://arzaroth.com): a 42U rack in a living 
 with three.js, where every server is a project. Pull one out to read what it is. The
 Konami code boots one of the machines into the previous design, a tiling desktop where
 each part of the work is a workspace. It is served at `/desktop/` but only shows inside
-the room, in a frame; opened on its own it sends the visitor back to the room.
+the room, in a frame; opened on its own it sends the visitor back to the room. On the
+desktop, `git checkout v0.3.0` in any terminal boots the design before it, the flat rack,
+inside the desktop the same way: it is served at `/v1/` and only shows in a frame.
+
+All three read the same data and show the same live counts. Golden vectors in `test/`
+check that every name, link and count in `src/data` appears in each of them.
 
 ## Develop
 
@@ -22,6 +27,9 @@ Or with npm directly: `npm run dev`, `npm run check`, `npm test`, `npm run build
 ## Where things live
 
 - `src/data/projects.ts`: every piece of copy on the site.
+- `src/data/live.ts`: the counts read from GitHub when the site is built, ouroboros's line
+  count and the contributions, fetched once and shared by every page, with the fallbacks
+  from `projects.ts` when GitHub cannot be reached.
 - `src/data/room.ts`: the rack in the room, top to bottom, each server's face, label tape and
   colour, and the card it opens, built from `projects.ts`.
 - `src/pages/index.astro` and `src/components/RoomCard.astro`: the room. Every card is in
@@ -54,14 +62,22 @@ Or with npm directly: `npm run dev`, `npm run check`, `npm test`, `npm run build
   for my pull requests and the contributors list of each friend's project counted in
   commits. `projects.ts` lists the friends, the repositories to leave out, and the counts
   to show when GitHub cannot be reached.
+- `src/pages/v1.astro` and `src/v1/`: the flat rack from v0.3.0, with its own components,
+  scripts, styles and server layout in `src/v1/data/servers.ts`. `src/v1/` is kept apart
+  because its component names overlap the desktop's.
 - `src/styles/`: one stylesheet per area. The stacked layout is the default; the tiled
   one needs JavaScript and a screen wider than 760 px. `responsive.css` loads last.
-- `test/`: unit tests for the rack, the layout trees and the terminal. `e2e/`: Playwright,
-  desktop and phone, one spec for the room and one for the desktop.
+- `test/`: unit tests for the rack, the layout trees and the terminal, and the golden
+  vectors: `golden.ts` turns `src/data` into the facts every version must show, and
+  `golden.test.ts` renders the room, the desktop and v1 offline with Astro's container
+  and checks each one. `e2e/`: Playwright, desktop and phone, one spec per version.
 
 Adding a workspace means adding it to `desktop.ts` and a component with a matching
 `<Workspace id>` to `src/pages/desktop.astro`. The unit tests fail if a layout tree does not
 place each of the component's windows exactly once.
+
+Adding a project to `projects.ts` means placing it in all three versions: the golden
+vectors fail for any version that leaves it out.
 
 ## Release and deploy
 

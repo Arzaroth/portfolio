@@ -10,8 +10,19 @@ CI and refuses a version with no dated section here.
 
 ## [Unreleased]
 
+### Added
+
+- `git checkout v0.3.0` in any terminal on the desktop boots the design before it, the flat
+  rack, inside the desktop, and its name leads back. `git tag` lists it. Like the desktop,
+  it only shows in a frame.
+- The rack holds what came after it: skills, smith, wyrmyon, Lumen, and a PS2 server for
+  the recompiled games.
+
 ### Fixed
 
+- The room shows the same counts as the desktop, read from GitHub when the site is built:
+  the ouroboros line count and the friends' and upstream contributions. It showed the
+  fallbacks.
 - The room no longer freezes the page while it powers on, and the first server pulled out
   no longer stutters: the room builds in steps, its shaders compile in parallel and its
   textures upload before the first frame. On a laptop the longest freeze went from over a

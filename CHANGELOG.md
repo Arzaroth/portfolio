@@ -10,6 +10,8 @@ CI and refuses a version with no dated section here.
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-10
+
 ### Fixed
 
 - The rack says how to leave it: next to its name, `HEAD detached at v0.3.0` and an esc
@@ -241,7 +243,8 @@ CI and refuses a version with no dated section here.
   desktop and a phone browser.
 - `tools/deploy.sh` publishes `dist/` to arzaroth.com.
 
-[Unreleased]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.10.0...HEAD
+[Unreleased]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.10.1...HEAD
+[0.10.1]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.10.0...v0.10.1
 [0.10.0]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.9.1...v0.10.0
 [0.9.1]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.9.0...v0.9.1
 [0.9.0]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.8.0...v0.9.0

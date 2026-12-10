@@ -6,7 +6,8 @@ Konami code boots one of the machines into the previous design, a tiling desktop
 each part of the work is a workspace. It is served at `/desktop/` but only shows inside
 the room, in a frame; opened on its own it sends the visitor back to the room. On the
 desktop, `git checkout v0.3.0` in any terminal boots the design before it, the flat rack,
-inside the desktop the same way: it is served at `/v1/` and only shows in a frame.
+inside the desktop the same way: it is served at `/v1/` and only shows in a frame. Esc or
+its name leads back.
 
 All three read the same data and show the same live counts. Golden vectors in `test/`
 check that every name, link and count in `src/data` appears in each of them.

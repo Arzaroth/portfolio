@@ -29,7 +29,7 @@ test('a server picked in the list opens its card, and the close button puts it b
   const card = page.locator('.rk-card');
   await expect(card).toHaveClass(/\bopen\b/);
   await expect(card.getByRole('heading', { level: 2 })).toHaveText('TokenGauge');
-  await expect(card.locator('.slot')).toHaveText('U26-27');
+  await expect(card.locator('.slot')).toHaveText('U25-26');
   await expect(page.locator('.rk-inv a[data-id="tokengauge"]')).toHaveAttribute('aria-current', 'true');
   await card.getByRole('button', { name: 'Push it back in' }).click();
   await expect(card).not.toHaveClass(/\bopen\b/);

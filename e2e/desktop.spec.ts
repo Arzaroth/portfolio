@@ -70,10 +70,10 @@ test('opens the workspace named in the link', async ({ page }) => {
   await expectFullCount(page);
 });
 
-test('an old link to the sealed names opens the workbench', async ({ page }) => {
+test('an old link to the sealed names opens what MarcDown has in the works', async ({ page }) => {
   await page.goto('/desktop/#sealed');
-  await expectOnly(page, 'workshop');
-  await expect(page.locator('#workshop .sealed h3')).toHaveText(['Magister', 'Rackmancy']);
+  await expectOnly(page, 'apps');
+  await expect(page.locator('#apps .sealed h3')).toHaveText(['Donjon', 'Herse', 'Rackmancy', 'Magister', 'Tacite']);
 });
 
 test('a tier under the pointer lights its arc on the ring', async ({ page }) => {
@@ -133,13 +133,9 @@ test('the contribution counts follow GitHub', async ({ page }) => {
       },
     }),
   );
-  await page.route('https://api.github.com/repos/*/*/contributors**', (route) =>
-    route.fulfill({ json: [{ login: 'Arzaroth', contributions: 4242 }] }),
-  );
   await page.goto('/desktop/#contributions');
   await expectOnly(page, 'contributions');
   await expect(page.locator('#contributions [data-repo="boubou666/doot"] [data-count]')).toHaveText('30');
-  await expect(page.locator('#contributions [data-repo="Guillaume69/rocket-vibe"] [data-count]')).toHaveText('4,242');
   await expect(page.locator('#contributions .upstream .nm')).toHaveText(['upstream']);
 });
 
@@ -342,7 +338,7 @@ test('the gauges share one terminal, a tab each', async ({ page }) => {
   await page.goto('/desktop/#gauges');
   await expectOnly(page, 'gauges');
   const tabs = page.locator('#gauges [role="tab"]');
-  await expect(tabs).toHaveText(['TokenGauge', 'remuda', 'TailGauge', 'smith', 'wyrmyon']);
+  await expect(tabs).toHaveText(['TokenGauge', 'remuda', 'TailGauge', 'smith']);
   await expect(page.locator('#gauges .panel:not([hidden])')).toHaveCount(1);
   await expect(page.locator('#gauges .panel:not([hidden]) h2')).toHaveText('TokenGauge');
   await tabs.nth(1).click();
@@ -397,12 +393,12 @@ test.describe('desktop', () => {
     await expect(page.locator('#gauges .panel:not([hidden]) .cli')).toBeFocused();
     const gap = await gauges.locator('.body').evaluate((b) => b.scrollHeight - b.clientHeight - b.scrollTop);
     expect(gap).toBeLessThanOrEqual(1);
-    for (const name of ['TailGauge', 'smith', 'wyrmyon', 'TokenGauge']) {
+    for (const name of ['TailGauge', 'smith', 'TokenGauge']) {
       await page.keyboard.press('Tab');
       await expect(shown).toHaveText(name);
     }
     await page.keyboard.press('Shift+Tab');
-    await expect(shown).toHaveText('wyrmyon');
+    await expect(shown).toHaveText('smith');
   });
 
   test('without the pointer on it, tab leaves the gauges window as usual', async ({ page }) => {
@@ -498,7 +494,7 @@ test.describe('desktop', () => {
     await expect(open(page)).toHaveCount(2);
     await page.locator('.ws-btn[data-go="apps"]').click();
     await expectOnly(page, 'apps');
-    await expect(open(page)).toHaveCount(4);
+    await expect(open(page)).toHaveCount(3);
   });
 
   test('j and k open and close the windows one by one, and carry on across workspaces', async ({ page }) => {
@@ -534,7 +530,7 @@ test.describe('desktop', () => {
     await expectOnly(page, 'gauges');
     const shown = page.locator('#gauges .panel:not([hidden]) h2');
     await expect(shown).toHaveText('TokenGauge');
-    for (const name of ['remuda', 'TailGauge', 'smith', 'wyrmyon']) {
+    for (const name of ['remuda', 'TailGauge', 'smith']) {
       await page.keyboard.press('j');
       await expect(shown).toHaveText(name);
     }
@@ -543,7 +539,7 @@ test.describe('desktop', () => {
     await expect(open(page)).toHaveCount(2);
     await page.keyboard.press('k');
     await page.keyboard.press('k');
-    await expect(shown).toHaveText('smith');
+    await expect(shown).toHaveText('TailGauge');
     await expect(open(page)).toHaveCount(1);
   });
 
@@ -551,7 +547,7 @@ test.describe('desktop', () => {
     await page.goto('/desktop/#about');
     await page.keyboard.press('Control+3');
     await expectOnly(page, 'gauges');
-    await expect(page.locator('.steps i')).toHaveCount(7);
+    await expect(page.locator('.steps i')).toHaveCount(6);
     await expect(page.locator('.steps i:not(.on)')).toHaveCount(0);
     await page.keyboard.press('Control+7');
     await expectOnly(page, 'recomp');
@@ -624,18 +620,18 @@ test.describe('desktop', () => {
   });
 
   test('floating mode opens every window, and closes again the ones that were closed', async ({ page }) => {
-    await page.goto('/desktop/#apps');
-    await expectOnly(page, 'apps');
+    await page.goto('/desktop/#tools');
+    await expectOnly(page, 'tools');
     await page.keyboard.press('j');
     await expect(open(page)).toHaveCount(2);
     for (const k of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']) await page.keyboard.press(k);
-    await expect(page.locator('#apps')).toHaveClass(/\bfloating\b/);
-    await expect(page.locator('#apps > .win.pane-hidden')).toHaveCount(0);
-    await page.locator('#apps .win').nth(3).locator('.chrome').click();
+    await expect(page.locator('#tools')).toHaveClass(/\bfloating\b/);
+    await expect(page.locator('#tools > .win.pane-hidden')).toHaveCount(0);
+    await page.locator('#tools .win').nth(3).locator('.chrome').click();
     await page.mouse.move(700, 25);
     await page.keyboard.press('Escape');
     await expect(open(page)).toHaveCount(2);
-    await expect(page.locator('#apps > .win.focus')).not.toHaveClass(/pane-hidden/);
+    await expect(page.locator('#tools > .win.focus')).not.toHaveClass(/pane-hidden/);
   });
 
   test('widening the window never leaves the keyboard in a closed one', async ({ browser }) => {
@@ -747,7 +743,7 @@ test('every window shows at once on a phone and with reduced motion', async ({ b
   const page = await context.newPage();
   await page.route('https://api.github.com/**', (route) => route.abort());
   await page.goto('/desktop/#selfhosted');
-  await expect(page.locator('#selfhosted > .win')).toHaveCount(5);
+  await expect(page.locator('#selfhosted > .win')).toHaveCount(4);
   await expect(page.locator('#selfhosted > .win.pane-hidden')).toHaveCount(0);
   await expect(page.locator('.steps')).toBeHidden();
   await context.close();

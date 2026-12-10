@@ -1,16 +1,16 @@
 ---
 import Pane from './Pane.astro';
-import { sealed } from '../../data/projects';
+import { marcdown } from '../../data/projects';
 ---
 
 <Pane
   id="sealed"
   title="Under wraps"
-  lede="Racked and cabled, with the blanking panel still on. For now the names are all there is to know."
+  lede="MarcDown's next ones: racked and cabled, with the blanking panel still on. For now the names are all there is to know."
 >
   <div class="entries">
     {
-      sealed.map((name, i) => (
+      marcdown.works.map(({ name }, i) => (
         <article class="entry rv" style={`--k:${3 + i}`}>
           <h3>{name}</h3>
           <div class="redacted" role="img" aria-label="Details withheld">

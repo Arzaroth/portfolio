@@ -4,14 +4,13 @@ import Window from './Window.astro';
 import Panel from './Panel.astro';
 import Shell from './Shell.astro';
 import Project from './Project.astro';
-import { gauges, selvedge, codegauge, smith, wyrmyon } from '../data/projects';
+import { gauges, selvedge, codegauge, smith } from '../data/projects';
 import { demos } from '../data/demos';
 
 const forgejo = codegauge.links![0].href;
 const shells = [
   ...gauges.map((g) => ({ project: g, path: `~/src/${g.name}`, ran: g.name.toLowerCase(), hint: g.name.toLowerCase(), demos: demos[g.name.toLowerCase()] })),
   { project: smith, path: '~/src/portfolio', ran: 'smith pr list', hint: 'smith', demos: demos.smith },
-  { project: wyrmyon, path: '~/src/wyrmyon', ran: 'wyrm report.pdf', hint: 'wyrm', demos: demos.wyrmyon },
 ];
 ---
 

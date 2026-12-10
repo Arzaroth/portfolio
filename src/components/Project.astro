@@ -17,6 +17,19 @@ const Heading = big ? 'h2' : 'h3';
 </Heading>
 <slot name="lede" />
 <p>{p.description}</p>
+{
+  p.parts && (
+    <ul class="parts">
+      {p.parts.map((x) => (
+        <li>
+          {x.icon && <img class="project-icon" src={x.icon} alt="" width="28" height="28" decoding="async" />}
+          <a href={x.href} target="_blank" rel="noopener">{x.name}</a>
+          <small>{x.note}</small>
+        </li>
+      ))}
+    </ul>
+  )
+}
 <slot />
 {
   p.meta && (

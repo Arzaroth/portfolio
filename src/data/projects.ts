@@ -5,12 +5,20 @@ export interface Link {
   href: string;
 }
 
+export interface Part {
+  name: string;
+  icon?: string;
+  href: string;
+  note: string;
+}
+
 export interface Project {
   name: string;
   icon?: string;
   description: string;
   meta?: string;
   links?: Link[];
+  parts?: Part[];
   wip?: boolean;
 }
 
@@ -23,6 +31,7 @@ export const elsewhere = [
   { label: 'GitHub', detail: '@Arzaroth', href: 'https://github.com/Arzaroth' },
   { label: 'Forgejo', detail: 'git.arzaroth.com', href: 'https://git.arzaroth.com/Arzaroth' },
   { label: 'APT repository', detail: 'deb.arzaroth.com', href: 'https://deb.arzaroth.com' },
+  { label: 'MarcDown', detail: 'marcdown.dev', href: 'https://marcdown.dev' },
 ];
 
 export const apps: Project[] = [
@@ -75,6 +84,55 @@ export const wyrmyon: Project = {
     'Sends files, folders and text from one machine to another with a short code, like magic-wormhole, and to anyone who uses it. When both ends run wyrmyon, the transfer goes over iroh instead: direct whenever the network allows, checked piece by piece, and resumed if it drops. On the desktop and on Android.',
   meta: 'Rust, iroh, Flutter',
   links: [{ label: 'Source', href: md('wyrmyon') }],
+};
+
+export const rocketVibe: Project = {
+  name: 'Rocket Vibe',
+  icon: '/icons/rocket-vibe.png',
+  description:
+    'A fast chat client for Rocket.Chat and Mattermost, with every account side by side in one rail and WhatsApp on the way. Native on each platform, GTK, SwiftUI and Android views, with its own Rust server for end-to-end encrypted rooms and voice.',
+  meta: 'Rust, Linux, Windows, macOS, Android',
+  links: [
+    { label: 'Website', href: 'https://marcdownhq.github.io/rocket-vibe-website/' },
+    { label: 'Source', href: md('rocket-vibe') },
+  ],
+};
+
+export const nightglass: Project = {
+  name: 'Nightglass',
+  icon: '/icons/nightglass.png',
+  description:
+    'An IPTV player for M3U playlists, Xtream Codes and Stalker portals: live TV with its guide, films, series and replay. Plugins bring sources of their own, as WebAssembly components.',
+  meta: 'Rust, Tauri, Svelte, libmpv',
+  links: [{ label: 'Source', href: md('nightglass') }],
+  parts: [
+    {
+      name: 'Antenne',
+      icon: '/icons/antenne.svg',
+      href: md('Antenne'),
+      note: '107 French live channels, and the replays of France TV, arte.tv, TF1+, M6+ and more. No DRM.',
+    },
+    {
+      name: 'Halcyon',
+      icon: '/icons/halcyon.png',
+      href: md('Halcyon'),
+      note: 'YouTube channels, playlists and lives, with no yt-dlp. Not usable yet.',
+    },
+  ],
+};
+
+export const marcdown = {
+  name: 'MarcDown',
+  href: 'https://marcdown.dev',
+  lede: 'My software company, in Lyon. The apps I first built for friends ship under its name now, on phones, desktops and the web, and it keeps looking after them.',
+  apps: [apps[0], rocketVibe, nightglass, apps[1], apps[2], apps[3], wyrmyon, lumen],
+  works: [
+    { name: 'Donjon', icon: '/icons/donjon.png' },
+    { name: 'Herse', icon: '/icons/herse.svg' },
+    { name: 'Rackmancy', icon: '/icons/rackmancy.svg' },
+    { name: 'Magister', icon: '/icons/magister.svg' },
+    { name: 'Tacite', icon: '/icons/tacite.svg' },
+  ],
 };
 
 export const tools: Project[] = [
@@ -164,14 +222,6 @@ export const codegauge: Project = {
 
 export const workbench: Project[] = [
   {
-    name: 'Tacite',
-    icon: '/icons/tacite.svg',
-    description:
-      'Tracks contracts, subscriptions and warranties. It works out the legal deadlines, warns you while you can still act, and drafts the cancellation or warranty letter.',
-    meta: 'TypeScript, Fastify, Postgres',
-    wip: true,
-  },
-  {
     name: 'Pouce Vert',
     icon: '/icons/poucevert.svg',
     description:
@@ -187,8 +237,6 @@ export const workbench: Project[] = [
     wip: true,
   },
 ];
-
-export const sealed = ['Magister', 'Rackmancy'];
 
 export const ouroboros = {
   lede: 'What happens when a script that draws one small figure never gets told to stop. The first commit draws a lattice glyph in eight lines of Python. The latest one draws the same glyph.',
@@ -321,7 +369,6 @@ const myPulls = (repo: string) => `https://github.com/${repo}/pulls?q=is%3Apr+au
 export const friends: FriendSpec[] = [
   { name: 'doot', repo: 'boubou666/doot', by: 'pulls', count: 23, when: '2026' },
   { name: 'butbutbut', repo: 'boubou666/butbutbut', by: 'pulls', count: 4, when: '2026' },
-  { name: 'rocket-vibe', repo: 'Guillaume69/rocket-vibe', by: 'commits', count: 1567, when: '2026' },
 ];
 
 export const friendHref = (f: FriendSpec) =>

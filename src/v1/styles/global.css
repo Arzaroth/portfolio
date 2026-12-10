@@ -126,6 +126,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--c, var(--c-blue
 .entry h3 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1.08; margin: 0; padding-bottom: .04em; transition: transform .3s cubic-bezier(.2,.9,.2,1.2); }
 .entry:hover h3 { transform: translateX(4px); }
 .entry p { color: var(--muted); }
+.entry .parts { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: 14.5px; }
+.entry .parts li { padding: 6px 0; border-top: 1px solid color-mix(in srgb, var(--c) 30%, transparent); }
+.entry .parts a { font-weight: 600; color: inherit; text-underline-offset: 3px; }
 .meta { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-weight: 600; font-size: 15px; margin-top: 2px; }
 .links a { text-decoration-thickness: 1px; text-underline-offset: 4px; }

@@ -1,7 +1,7 @@
 ---
 import Pane from './Pane.astro';
 import Entry from './Entry.astro';
-import { services, infrastructure, lumen } from '../../data/projects';
+import { services, infrastructure } from '../../data/projects';
 
 const roleColor = { plumbing: undefined, watch: 'var(--c-red)', app: 'var(--c-blue)' } as const;
 ---
@@ -25,6 +25,6 @@ const roleColor = { plumbing: undefined, watch: 'var(--c-red)', app: 'var(--c-bl
     <div class="patch-foot">Magenta for plumbing, red for keeping watch, blue for apps</div>
   </div>
   <div class="entries">
-    {[...infrastructure, lumen].map((p, i) => <Entry project={p} k={4 + i} />)}
+    {infrastructure.map((p, i) => <Entry project={p} k={4 + i} />)}
   </div>
 </Pane>

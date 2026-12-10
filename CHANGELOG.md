@@ -10,6 +10,23 @@ CI and refuses a version with no dated section here.
 
 ## [Unreleased]
 
+### Added
+
+- MarcDown, the company the apps now ship under, has its own section in the room, on the
+  desktop and in the rack, with a link to marcdown.dev: Nostragoalus, Rocket Vibe,
+  Nightglass and its Antenne and Halcyon plugins, La Coincherie, Yaek, BlosSom, wyrmyon and
+  Lumen. Its in-the-works names, Donjon, Herse, Rackmancy, Magister and Tacite, take the
+  place of the two sealed ones, with their icons.
+- token0, an operating system in assembly that boots into a language model, and Veil, a
+  lock screen for Omarchy.
+
+### Changed
+
+- The four PS2 ports run on BozoEngine, three of them on Windows too, and their statuses
+  say what plays today.
+- Nostragoalus, wyrmyon and Lumen link to their repositories under MarcDownHQ, and
+  c2c-conv is tagged Zig. Rocket Vibe leaves the friends' projects for MarcDown.
+
 ## [0.10.1] - 2026-12-10
 
 ### Fixed

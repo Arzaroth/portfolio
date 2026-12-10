@@ -54,6 +54,7 @@ export const vectors = (live: Live): Vector[] => [
   ...recomp.ports.flatMap((p) => [
     { what: `recomp: ${p.name}`, text: p.name },
     { what: `recomp: ${p.name} source`, href: p.href },
+    { what: `recomp: ${p.name} status`, text: p.status },
   ]),
   ...services.map(([name]) => ({ what: `service: ${name}`, text: name })),
   ...live.friends.flatMap((f) => [

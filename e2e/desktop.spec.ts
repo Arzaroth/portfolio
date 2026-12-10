@@ -297,9 +297,26 @@ test('git checkout v0.3.0 boots the rack inside the desktop, and its name leads 
   const v1 = page.frameLocator('.v1-frame');
   await expect(v1.locator('#about')).toBeVisible();
   await expect(v1.locator('#ps2')).toBeAttached();
+  await expect(v1.locator('.brand .head')).toHaveText(/HEAD detached at v0\.3\.0\s*esc/);
   await v1.getByRole('link', { name: 'Back to the desktop' }).click();
   await expect(frame).toBeHidden();
   await expect(page.locator('#tools')).toHaveClass(/\bon\b/);
+});
+
+test('esc leaves the rack, and git checkout master finds the desktop already there', async ({ page }) => {
+  await page.goto('/desktop/#tools');
+  const term = page.locator('#tools .win', { hasText: 'resumove' }).first();
+  const cli = term.locator('.cli');
+  await cli.fill('git switch v0.3.0');
+  await cli.press('Enter');
+  const frame = page.locator('.v1-frame');
+  await expect(frame).toHaveClass(/\bon\b/);
+  await page.frameLocator('.v1-frame').locator('#about').click();
+  await page.keyboard.press('Escape');
+  await expect(frame).toBeHidden();
+  await cli.fill('git checkout master');
+  await cli.press('Enter');
+  await expect(term.locator('.log .out').last()).toHaveText("Already on 'master'");
 });
 
 test('the rack in fastfetch has a unit per workspace, in its colour', async ({ page }) => {

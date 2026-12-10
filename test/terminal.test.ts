@@ -45,6 +45,16 @@ describe('the terminal', () => {
     expect(other.kind === 'out' && other.checkout).toBeUndefined();
   });
 
+  it('switches to v0.3.0 like it checks it out', () => {
+    for (const line of ['git switch v0.3.0', 'git switch --detach v0.3.0', 'git checkout -d v0.3.0'])
+      expect(run(line, programs)).toMatchObject({ ok: true, checkout: 'v0.3.0' });
+  });
+
+  it('stays on master when asked for the way home', () => {
+    for (const line of ['git checkout master', 'git switch -', 'git switch main', 'git checkout HEAD'])
+      expect(run(line, programs)).toEqual({ kind: 'out', cmd: line, ok: true, html: "Already on 'master'" });
+  });
+
   it('points at git tag for anything else git', () => {
     const res = run('git status', programs);
     expect(res.kind === 'out' && res).toMatchObject({ ok: true, html: expect.stringContaining('git tag') });

@@ -10,6 +10,14 @@ CI and refuses a version with no dated section here.
 
 ## [Unreleased]
 
+### Fixed
+
+- The rack says how to leave it: next to its name, `HEAD detached at v0.3.0` and an esc
+  key, as git would put it. Esc and the name already led back, but nothing said so.
+- `git checkout master`, `git switch -` and the like answer `Already on 'master'` in the
+  desktop's terminals instead of an error, and `git switch v0.3.0` boots the rack like
+  `git checkout v0.3.0`.
+
 ## [0.10.0] - 2026-12-10
 
 ### Added

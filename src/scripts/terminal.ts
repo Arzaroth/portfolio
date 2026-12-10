@@ -4,10 +4,15 @@ export const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '
 
 const KEPT = { tag: 'v0.3.0', head: '3481f61 [master] chore(release): 0.3.0', what: 'the rack, before this desktop' };
 
-function git(cmd: string, [sub, ref]: string[]): Outcome {
+const HOME = ['master', 'main', 'HEAD', '-'];
+
+function git(cmd: string, [sub, ...rest]: string[]): Outcome {
+  const ref = rest.find((a) => a !== '--detach' && a !== '-d');
+  if (sub === 'switch') sub = 'checkout';
   if (sub === 'tag') return { kind: 'out', cmd, html: `${KEPT.tag}  <span class="o-d">${KEPT.what}</span>`, ok: true };
   if (sub === 'checkout' && ref === KEPT.tag)
     return { kind: 'out', cmd, html: `<span class="o-d">Note: switching to '${KEPT.tag}'.</span>\nHEAD is now at ${KEPT.head}`, ok: true, checkout: KEPT.tag };
+  if (sub === 'checkout' && ref && HOME.includes(ref)) return { kind: 'out', cmd, html: "Already on 'master'", ok: true };
   if (sub === 'checkout' && ref) return { kind: 'out', cmd, html: `error: pathspec '${esc(ref)}' did not match any file(s) known to git`, ok: false };
   return { kind: 'out', cmd, html: '<span class="o-d">try git tag, then git checkout one of them</span>', ok: true };
 }

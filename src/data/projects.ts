@@ -5,23 +5,34 @@ export interface Link {
   href: string;
 }
 
+export interface Part {
+  name: string;
+  icon?: string;
+  href: string;
+  note: string;
+}
+
 export interface Project {
   name: string;
   icon?: string;
   description: string;
   meta?: string;
   links?: Link[];
+  parts?: Part[];
   wip?: boolean;
 }
 
 const gh = (repo: string) => `https://github.com/Arzaroth/${repo}`;
 const bozos = (repo: string) => `https://github.com/TheBozos/${repo}`;
+const md = (repo: string) => `https://github.com/MarcDownHQ/${repo}`;
 const source = (repo: string): Link => ({ label: 'Source', href: gh(repo) });
+const mdSource = (repo: string): Link => ({ label: 'Source', href: md(repo) });
 
 export const elsewhere = [
   { label: 'GitHub', detail: '@Arzaroth', href: 'https://github.com/Arzaroth' },
   { label: 'Forgejo', detail: 'git.arzaroth.com', href: 'https://git.arzaroth.com/Arzaroth' },
   { label: 'APT repository', detail: 'deb.arzaroth.com', href: 'https://deb.arzaroth.com' },
+  { label: 'MarcDown', detail: 'marcdown.dev', href: 'https://marcdown.dev' },
 ];
 
 export const apps: Project[] = [
@@ -31,7 +42,7 @@ export const apps: Project[] = [
     description:
       'A score-prediction game. Friends predict match scores, earn points for how close they get, and fight over per-competition and global leaderboards. Live crowd totals, bookmaker odds frozen at kickoff, one x2 joker per round, league chat. Football by default, and rugby union works too.',
     meta: 'TypeScript, Nuxt, Node or Bun',
-    links: [{ label: 'Play', href: 'https://goal.arzaroth.com' }, source('Nostragoalus')],
+    links: [{ label: 'Play', href: 'https://goal.arzaroth.com' }, mdSource('Nostragoalus')],
   },
   {
     name: 'La Coincherie',
@@ -64,16 +75,71 @@ export const lumen: Project = {
   description:
     "Swaps the home screen of an Android TV or Google TV for one that looks like the Apple TV's, and debloats the TV on the way. Everything can be undone: apps are disabled, never uninstalled, and the TV is backed up first. Behind the apps, the night sky turns at the Earth's real rate.",
   meta: 'Java, Android TV',
-  links: [source('Lumen')],
+  links: [mdSource('Lumen')],
 };
 
 export const wyrmyon: Project = {
   name: 'wyrmyon',
   icon: '/icons/wyrmyon.png',
   description:
-    'Sends files and text from one machine to another with a short code, like magic-wormhole, and to anyone who uses it. When both ends run wyrmyon, the transfer goes over iroh instead: direct whenever the network allows, checked piece by piece, and resumed if it drops.',
-  meta: 'Rust, iroh',
-  links: [source('wyrmyon')],
+    'Sends files, folders and text from one machine to another with a short code, like magic-wormhole, and to anyone who uses it. When both ends run wyrmyon, the transfer goes over iroh instead: direct whenever the network allows, checked piece by piece, and resumed if it drops. On the desktop and on Android.',
+  meta: 'Rust, iroh, Flutter',
+  links: [mdSource('wyrmyon')],
+};
+
+export const rocketVibe: Project = {
+  name: 'Rocket Vibe',
+  icon: '/icons/rocket-vibe.png',
+  description:
+    'A fast chat client for Rocket.Chat and Mattermost, with every account side by side in one rail and WhatsApp on the way. Native on each platform, GTK, SwiftUI and Android views, with its own Rust server for end-to-end encrypted rooms and voice.',
+  meta: 'Rust, Linux, Windows, macOS, Android',
+  links: [
+    { label: 'Website', href: 'https://marcdownhq.github.io/rocket-vibe-website/' },
+    mdSource('rocket-vibe'),
+  ],
+};
+
+export const nightglass: Project = {
+  name: 'Nightglass',
+  icon: '/icons/nightglass.png',
+  description:
+    'An IPTV player for M3U playlists, Xtream Codes and Stalker portals: live TV with its guide, films, series and replay. Plugins bring sources of their own, as WebAssembly components.',
+  meta: 'Rust, Tauri, Svelte, libmpv',
+  links: [mdSource('nightglass')],
+  parts: [
+    {
+      name: 'Antenne',
+      icon: '/icons/antenne.svg',
+      href: md('Antenne'),
+      note: '107 French live channels, and the replays of France TV, arte.tv, TF1+, M6+ and more. No DRM.',
+    },
+    {
+      name: 'Halcyon',
+      icon: '/icons/halcyon.png',
+      href: md('Halcyon'),
+      note: 'YouTube channels, playlists and lives, with no yt-dlp. Not usable yet.',
+    },
+  ],
+};
+
+const app = (name: string) => {
+  const p = apps.find((x) => x.name === name);
+  if (!p) throw new Error(`no app named ${name}`);
+  return p;
+};
+
+export const marcdown = {
+  name: 'MarcDown',
+  href: 'https://marcdown.dev',
+  lede: 'My software company, in Lyon. The apps I first built for friends ship under its name now, on phones, desktops and the web, and it keeps looking after them.',
+  apps: [app('Nostragoalus'), rocketVibe, nightglass, app('La Coincherie'), app('Yaek'), app('BlosSom'), wyrmyon, lumen],
+  works: [
+    { name: 'Donjon', icon: '/icons/donjon.png' },
+    { name: 'Herse', icon: '/icons/herse.svg' },
+    { name: 'Rackmancy', icon: '/icons/rackmancy.svg' },
+    { name: 'Magister', icon: '/icons/magister.svg' },
+    { name: 'Tacite', icon: '/icons/tacite.svg' },
+  ],
 };
 
 export const tools: Project[] = [
@@ -82,7 +148,7 @@ export const tools: Project[] = [
     icon: '/icons/c2c-conv.svg',
     description:
       'Share one Claude Code session with a second person. They watch it live, and when you let them, they type into it as if they were you. The Cs in c2c could be Claude, Codex... or even clown. Ever heard of clown to clown conversation?',
-    meta: 'TypeScript',
+    meta: 'Zig, TypeScript',
     links: [source('c2c-conv')],
   },
   {
@@ -163,14 +229,6 @@ export const codegauge: Project = {
 
 export const workbench: Project[] = [
   {
-    name: 'Tacite',
-    icon: '/icons/tacite.svg',
-    description:
-      'Tracks contracts, subscriptions and warranties. It works out the legal deadlines, warns you while you can still act, and drafts the cancellation or warranty letter.',
-    meta: 'TypeScript, Fastify, Postgres',
-    wip: true,
-  },
-  {
     name: 'Pouce Vert',
     icon: '/icons/poucevert.svg',
     description:
@@ -186,8 +244,6 @@ export const workbench: Project[] = [
     wip: true,
   },
 ];
-
-export const sealed = ['Magister', 'Rackmancy'];
 
 export const ouroboros = {
   lede: 'What happens when a script that draws one small figure never gets told to stop. The first commit draws a lattice glyph in eight lines of Python. The latest one draws the same glyph.',
@@ -257,6 +313,24 @@ export const infrastructure: Project[] = [
   },
 ];
 
+export const veil: Project = {
+  name: 'Veil',
+  icon: '/icons/veil.svg',
+  description:
+    "A calm lock screen for Omarchy. Your windows blur into the wallpaper as the screen locks, a clock, your name and your battery wait on the other side, and unlocking plays the same fade in reverse. The password and fingerprint checks stay Omarchy's own.",
+  meta: 'QML, Quickshell, Omarchy',
+  links: [source('Veil')],
+};
+
+export const token0: Project = {
+  name: 'token0',
+  icon: '/icons/token0.svg',
+  description:
+    'An operating system in x86-64 assembly that boots straight into a language model. Power on, and a few milliseconds later Qwen3 waits for your first message, on every core and bit-exact with the reference. No Linux, no libc, no C, no drivers beyond a serial port, a screen and a keyboard.',
+  meta: 'x86-64 assembly, BIOS, UEFI',
+  links: [source('token0')],
+};
+
 export const smith: Project = {
   name: 'smith',
   icon: '/icons/smith.png',
@@ -278,9 +352,9 @@ export const recomp = {
       disc: 'SLUS-21216',
       status: 'Playable',
       description:
-        'Plays from start to finish in automated tests, and humans are playing it now. Fights run at about 60 frames per second with music and voices, drawn with OpenGL, at twice the resolution if you ask, and saves load back after a restart.',
+        'Every mode runs at 60 frames a second, with its movies, music and voices, from the American, European or Korean disc, and from the Arcade Edition fan mod too. Windows and Linux downloads, with a launcher that builds the game from your disc.',
       href: bozos('SoulCaliburIII_Recomp'),
-      tags: ['C++', 'Linux', 'Windows'],
+      tags: ['C++', 'BozoEngine', 'Linux', 'Windows'],
     },
     {
       name: 'Smash Court Tennis Pro Tournament 2',
@@ -288,9 +362,9 @@ export const recomp = {
       disc: 'SLUS-20933',
       status: 'Playable',
       description:
-        'Exhibition and World Tournament matches play, with music and sound effects, drawn with OpenGL at twice the resolution of the PS2. The memory card and the other modes are next.',
+        'Every mode plays at 60 frames a second, from Exhibition to Pro Tour with its player saved to the memory card, with the intro movie, music and sound effects. Windows and Linux downloads.',
       href: bozos('SmashCourtTennisProTournament2_Recomp'),
-      tags: ['C++', 'Linux'],
+      tags: ['C++', 'BozoEngine', 'Linux', 'Windows'],
     },
     {
       name: 'Fighting for One Piece',
@@ -298,9 +372,9 @@ export const recomp = {
       disc: 'SLPS-25545',
       status: 'Playable',
       description:
-        'Fights against the CPU play at a steady 60 frames per second, special moves and their cut-ins included, with music and sound effects, drawn with OpenGL at twice the resolution of the PS2. The movies are skipped for now.',
+        'Every mode plays at 60 frames a second on all eight stages: fights against the CPU or a second pad, Training, Gamble and its ending, Recording and Replay, with the movies, music, voices and memory card saves. Windows and Linux downloads.',
       href: bozos('FightingForOnePiece_Recomp'),
-      tags: ['C++', 'Linux'],
+      tags: ['C++', 'BozoEngine', 'Linux', 'Windows'],
     },
     {
       name: 'Champions of Norrath',
@@ -308,7 +382,7 @@ export const recomp = {
       disc: 'SLUS-20565',
       status: 'Bring-up',
       description:
-        "Built on BozoEngine, with no emulated PS2 hardware. It runs from the start-up screens into its levels, and the level geometry, textures and menus are starting to draw. Models, movies and the Windows build aren't there yet.",
+        "Runs in a window at 60 frames a second through character creation, the cutscenes and the town of Kelethin: lit levels, characters in their gear, fire and glows, the menus and the automap. Nobody has played it by hand yet, and the Windows build isn't there yet.",
       href: bozos('ChampionsOfNorrath_Recomp'),
       tags: ['C++', 'BozoEngine', 'Linux'],
     },
@@ -320,7 +394,6 @@ const myPulls = (repo: string) => `https://github.com/${repo}/pulls?q=is%3Apr+au
 export const friends: FriendSpec[] = [
   { name: 'doot', repo: 'boubou666/doot', by: 'pulls', count: 23, when: '2026' },
   { name: 'butbutbut', repo: 'boubou666/butbutbut', by: 'pulls', count: 4, when: '2026' },
-  { name: 'rocket-vibe', repo: 'Guillaume69/rocket-vibe', by: 'commits', count: 1567, when: '2026' },
 ];
 
 export const friendHref = (f: FriendSpec) =>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Magister">
+  <defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232735"/><stop offset="1" stop-color="#0c0e14"/></linearGradient><linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b93a3"/><stop offset=".42" stop-color="#f1f3f7"/><stop offset="1" stop-color="#6d7482"/></linearGradient><filter id="gl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2"/></filter></defs>
+  <rect width="64" height="64" rx="14" fill="url(#tile)"/>
+  <rect x=".5" y=".5" width="63" height="63" rx="13.500" fill="none" stroke="#fff" stroke-opacity=".08"/>
+  <path d="M31 19C24 17 15 12 12 4c8 1 17 6 20 15z" fill="#2f6fe0"/>
+  <path d="M33 19c7-2 16-7 19-15-8 1-17 6-20 15z" fill="#e8662a"/>
+  <path d="M32 20C27 14 27 7 32 2c5 5 5 12 0 18z" fill="#2aa862"/>
+  <path d="M17 34c0-10 6-16 15-16s15 6 15 16v11c0 5-7 8-15 8s-15-3-15-8z" fill="url(#steel)"/>
+  <path d="M32 18v35" stroke="#5b6270" stroke-width="1.400"/>
+  <path d="M21 31h22v4H34v11h-4V35h-9z" fill="#0b0d13"/>
+  <g fill="#5b6270"><circle cx="21" cy="24.500" r="1"/><circle cx="43" cy="24.500" r="1"/><circle cx="22.500" cy="42" r="1"/><circle cx="41.500" cy="42" r="1"/></g>
+  <rect x="15" y="52" width="34" height="7" rx="3" fill="#3b3550" stroke="#0b0d13" stroke-width="1"/>
+  <circle cx="32" cy="55.500" r="4.500" fill="#a06bff" filter="url(#gl)"/><rect x="29" y="52.500" width="6" height="6" rx="1.200" fill="#c9a6ff"/>
+</svg>

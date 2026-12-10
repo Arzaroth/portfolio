@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Herse">
+  <defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a3a"/><stop offset="1" stop-color="#121a26"/></linearGradient>
+  <linearGradient id="iron" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8b04a"/><stop offset="1" stop-color="#c98a24"/></linearGradient>
+  <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".08"/><stop offset="1" stop-color="#ffe2a0" stop-opacity=".9"/></linearGradient></defs>
+  <rect width="64" height="64" rx="14" fill="url(#tile)"/>
+  <rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="none" stroke="#fff" stroke-opacity=".08"/>
+  <defs><clipPath id="w2"><circle cx="32" cy="24" r="10.2"/><path d="M28.6 31 25.6 51.5h12.8l-3-20.5z"/></clipPath></defs>
+  <circle cx="32" cy="24" r="13" fill="none" stroke="#3a4a60" stroke-width="5.6"/>
+  <circle cx="32" cy="24" r="13" fill="none" stroke="url(#iron)" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="22.87 81.68" transform="rotate(-90 32 24)"/>
+  <path d="M26.4 33.5 22 55.5h20l-4.4-22z" fill="#3a4a60"/>
+  <g fill="#0b1119"><circle cx="32" cy="24" r="10.2"/><path d="M28.6 31 25.6 51.5h12.8l-3-20.5z"/></g>
+  <g clip-path="url(#w2)" fill="url(#iron)"><rect x="26.80" y="11" width="2.2" height="34"/><rect x="30.90" y="11" width="2.2" height="34"/><rect x="35.00" y="11" width="2.2" height="34"/><rect x="23.9" y="19.5" width="16.200000000000003" height="2"/><rect x="23.9" y="27" width="16.200000000000003" height="2"/><rect x="23.9" y="35.5" width="16.200000000000003" height="2"/><path d="M26.80 45h2.2l-1.10 4z"/><path d="M30.90 45h2.2l-1.10 4z"/><path d="M35.00 45h2.2l-1.10 4z"/></g>
+  <g><line x1="32.00" y1="7.40" x2="32.00" y2="5.40" stroke="#c3cddb" stroke-width="1.5" stroke-linecap="butt"/><line x1="40.30" y1="9.62" x2="41.30" y2="7.89" stroke="#c3cddb" stroke-width="0.8" stroke-linecap="butt"/><line x1="46.38" y1="15.70" x2="48.11" y2="14.70" stroke="#c3cddb" stroke-width="0.8" stroke-linecap="butt"/><line x1="48.60" y1="24.00" x2="50.60" y2="24.00" stroke="#c3cddb" stroke-width="1.5" stroke-linecap="butt"/><line x1="46.38" y1="32.30" x2="48.11" y2="33.30" stroke="#c3cddb" stroke-width="0.8" stroke-linecap="butt"/><line x1="17.62" y1="32.30" x2="15.89" y2="33.30" stroke="#c3cddb" stroke-width="0.8" stroke-linecap="butt"/><line x1="15.40" y1="24.00" x2="13.40" y2="24.00" stroke="#c3cddb" stroke-width="1.5" stroke-linecap="butt"/><line x1="17.62" y1="15.70" x2="15.89" y2="14.70" stroke="#c3cddb" stroke-width="0.8" stroke-linecap="butt"/><line x1="23.70" y1="9.62" x2="22.70" y2="7.89" stroke="#c3cddb" stroke-width="0.8" stroke-linecap="butt"/></g>
+
+</svg>

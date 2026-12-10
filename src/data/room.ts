@@ -8,16 +8,20 @@ import {
   gauges,
   infrastructure,
   lumen,
+  marcdown,
+  nightglass,
   ouroboros,
   recomp,
-  sealed,
+  rocketVibe,
   selvedge,
   services,
   skills,
   smith,
+  token0,
   tools,
   upstream,
   upstreamHref,
+  veil,
   workbench,
   wyrmyon,
   type Link,
@@ -48,11 +52,14 @@ const layout: [string, number, Face, Tape | null, string | null, Front][] = [
   ['forge', 2, 'black', 'red', 'git.arzaroth.com', 'bays'],
   ['smith', 1, 'silver', 'black', 'smith', 'vent'],
   ['debparty', 1, 'black', 'green', 'DEB Party', 'vent'],
-  ['nostragoalus', 2, 'white', 'green', 'Nostragoalus', 'bays'],
-  ['coincherie', 2, 'black', 'red', 'La Coincherie', 'bays'],
+  ['marcdown', 1, 'black', 'red', 'MarcDown', 'sealed'],
+  ['nostragoalus', 1, 'white', 'green', 'Nostragoalus', 'bays'],
+  ['rocketvibe', 1, 'black', 'red', 'Rocket Vibe', 'vent'],
+  ['nightglass', 1, 'black', 'blue', 'Nightglass', 'vent'],
+  ['coincherie', 1, 'black', 'red', 'La Coincherie', 'vent'],
   ['yaek', 1, 'silver', 'blue', 'Yaek', 'vent'],
   ['blossom', 1, 'white', 'red', 'BlosSom', 'vent'],
-  ['wyrmyon', 2, 'black', 'blue', 'wyrmyon', 'bays'],
+  ['wyrmyon', 1, 'black', 'blue', 'wyrmyon', 'vent'],
   ['lumen', 1, 'black', 'red', 'Lumen', 'vent'],
   ['tokengauge', 2, 'silver', 'black', 'TokenGauge', 'bays'],
   ['remuda', 1, 'black', 'red', 'remuda', 'vent'],
@@ -63,14 +70,15 @@ const layout: [string, number, Face, Tape | null, string | null, Front][] = [
   ['resumove', 1, 'black', 'blue', 'resumove', 'vent'],
   ['t3cc', 1, 'black', 'green', 't3cc', 'vent'],
   ['skills', 1, 'silver', 'black', 'skills', 'vent'],
+  ['veil', 1, 'silver', 'blue', 'Veil', 'vent'],
+  ['token0', 1, 'black', 'green', 'token0', 'vent'],
   ['bozos', 4, 'black', 'blue', 'The Bozos', 'discs'],
   ['ouroboros', 3, 'black', 'red', 'ouroboros', 'glyph'],
   ['workbench', 1, 'silver', 'black', 'Workbench', 'vent'],
-  ['sealed', 1, 'black', 'red', 'Sealed', 'sealed'],
   ['upstream', 1, 'white', 'blue', 'Upstream', 'vent'],
   ['archive', 2, 'beige', 'black', 'Archive 2014-26', 'beige'],
   ['dotfiles', 1, 'black', 'green', 'dotfiles', 'vent'],
-  ['ups', 4, 'black', 'red', 'UPS', 'ups'],
+  ['ups', 3, 'black', 'red', 'UPS', 'ups'],
 ];
 
 export const rack: Server[] = (() => {
@@ -105,6 +113,8 @@ export const projects: Record<string, Project> = {
   smith,
   debparty: named(infrastructure, 'DEB Party'),
   nostragoalus: named(apps, 'Nostragoalus'),
+  rocketvibe: rocketVibe,
+  nightglass,
   coincherie: named(apps, 'La Coincherie'),
   yaek: named(apps, 'Yaek'),
   blossom: named(apps, 'BlosSom'),
@@ -119,6 +129,8 @@ export const projects: Record<string, Project> = {
   resumove: named(tools, 'resumove'),
   t3cc: named(tools, 't3cc'),
   skills,
+  veil,
+  token0,
   dotfiles: named(infrastructure, 'dotfiles'),
   poucevert: named(workbench, 'Pouce Vert'),
 };
@@ -129,7 +141,10 @@ export const colors: Record<string, string> = {
   forge: '#3b4250',
   smith: '#7a3b1d',
   debparty: '#c0234e',
+  marcdown: '#2b2130',
   nostragoalus: '#17603d',
+  rocketvibe: '#c24a7a',
+  nightglass: '#2a2350',
   coincherie: '#9b1c2a',
   yaek: '#e2b33c',
   blossom: '#f0b3c6',
@@ -144,12 +159,13 @@ export const colors: Record<string, string> = {
   resumove: '#2d6a8a',
   t3cc: '#26262e',
   skills: '#cfd8c0',
+  veil: '#5b4a8a',
+  token0: '#0f1a14',
   dotfiles: '#1e2a24',
   poucevert: '#4f8a4a',
   bozos: '#2a1a12',
   ouroboros: '#10161a',
   workbench: '#3a3f46',
-  sealed: '#2b2130',
   upstream: '#1f3a5a',
   archive: '#6b5f43',
   ups: '#1d2a22',
@@ -199,14 +215,20 @@ export interface Card {
   links?: Link[];
 }
 
+const badgeOf = (p: Project) => {
+  if (p.wip) return 'On the workbench';
+  if (marcdown.apps.includes(p)) return marcdown.name;
+  return undefined;
+};
+
 const projectCard = (id: string, p: Project): Card => ({
   id,
   name: p.name,
   icon: p.icon,
   sub: p.meta,
-  badge: p.wip ? 'On the workbench' : undefined,
+  badge: badgeOf(p),
   paragraphs: [p.description],
-  rows: duties[id]?.map((d) => ({ title: d })),
+  rows: duties[id]?.map((d) => ({ title: d })) ?? p.parts?.map((x) => ({ title: x.name, href: x.href, note: x.note, icon: x.icon })),
   links: p.links,
 });
 
@@ -226,7 +248,7 @@ const special = (l: Live): Record<string, Card> => ({
       aside: p.status,
       note: `${p.disc}. ${p.description}`,
     })),
-    footer: ['Built on ', { label: recomp.engine.name, href: recomp.engine.href }, '. Progress on ', { label: recomp.watcher.name, href: recomp.watcher.href }, '.'],
+    footer: ['Built on ', { label: recomp.engine.name, href: recomp.engine.href }, ', the engine we write together. Progress on ', { label: recomp.watcher.name, href: recomp.watcher.href }, '.'],
     links: [{ label: recomp.group.name, href: recomp.group.href }],
   },
   ouroboros: {
@@ -246,12 +268,13 @@ const special = (l: Live): Record<string, Card> => ({
     paragraphs: [],
     rows: workbench.map((p) => ({ title: p.name, note: p.description, icon: p.icon ?? null })),
   },
-  sealed: {
-    id: 'sealed',
-    name: 'Sealed',
-    sub: 'Still taped shut',
-    paragraphs: ["Two more. They open when they're ready."],
-    rows: sealed.map((title) => ({ title, chip: 'plain', aside: 'Sealed' })),
+  marcdown: {
+    id: 'marcdown',
+    name: marcdown.name,
+    sub: 'The apps below it, and what is still taped shut',
+    paragraphs: [marcdown.lede, "These are in the works. They open when they're ready."],
+    rows: marcdown.works.map(({ name, icon }) => ({ title: name, icon })),
+    links: [{ label: 'marcdown.dev', href: marcdown.href }],
   },
   upstream: {
     id: 'upstream',

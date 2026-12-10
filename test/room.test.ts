@@ -34,7 +34,7 @@ describe('the room', () => {
   });
 
   it('names slots the way a rack does', () => {
-    expect(slotOf(rack.find((s) => s.id === 'ups')!)).toBe('U1-4');
+    expect(slotOf(rack.find((s) => s.id === 'ups')!)).toBe('U1-3');
     expect(slotOf(rack.find((s) => s.id === 'smith')!)).toBe('U38');
   });
 });

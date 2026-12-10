@@ -11,7 +11,7 @@ import SelfHosting from '../v1/components/SelfHosting.astro';
 import Contributions from '../v1/components/Contributions.astro';
 import EarlyYears from '../v1/components/EarlyYears.astro';
 import Recomp from '../v1/components/Recomp.astro';
-import { apps, skills, tools, workbench } from '../data/projects';
+import { marcdown, skills, tools, workbench } from '../data/projects';
 ---
 
 <Base>
@@ -19,10 +19,13 @@ import { apps, skills, tools, workbench } from '../data/projects';
     <Rack />
     <main class="stage" id="stage">
       <Hello />
-      <Pane id="apps" title="Apps people actually use" lede="Built for friends first, then opened up. Each one runs on the rack, or on your phone.">
+      <Pane id="apps" title={marcdown.name} lede={marcdown.lede}>
         <div class="entries">
-          {apps.map((p, i) => <Entry project={p} k={3 + i} />)}
+          {marcdown.apps.map((p, i) => <Entry project={p} k={3 + i} />)}
         </div>
+        <p class="rv" style={`--k:${3 + marcdown.apps.length}`}>
+          More on <a href={marcdown.href} target="_blank" rel="noopener">marcdown.dev</a>.
+        </p>
       </Pane>
       <Gauges />
       <Pane

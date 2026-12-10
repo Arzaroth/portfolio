@@ -338,7 +338,7 @@ test('the gauges share one terminal, a tab each', async ({ page }) => {
   await page.goto('/desktop/#gauges');
   await expectOnly(page, 'gauges');
   const tabs = page.locator('#gauges [role="tab"]');
-  await expect(tabs).toHaveText(['TokenGauge', 'remuda', 'TailGauge', 'smith']);
+  await expect(tabs).toHaveText(['TokenGauge', 'remuda', 'TailGauge', 'smith', 'token0']);
   await expect(page.locator('#gauges .panel:not([hidden])')).toHaveCount(1);
   await expect(page.locator('#gauges .panel:not([hidden]) h2')).toHaveText('TokenGauge');
   await tabs.nth(1).click();
@@ -393,12 +393,12 @@ test.describe('desktop', () => {
     await expect(page.locator('#gauges .panel:not([hidden]) .cli')).toBeFocused();
     const gap = await gauges.locator('.body').evaluate((b) => b.scrollHeight - b.clientHeight - b.scrollTop);
     expect(gap).toBeLessThanOrEqual(1);
-    for (const name of ['TailGauge', 'smith', 'TokenGauge']) {
+    for (const name of ['TailGauge', 'smith', 'token0', 'TokenGauge']) {
       await page.keyboard.press('Tab');
       await expect(shown).toHaveText(name);
     }
     await page.keyboard.press('Shift+Tab');
-    await expect(shown).toHaveText('smith');
+    await expect(shown).toHaveText('token0');
   });
 
   test('without the pointer on it, tab leaves the gauges window as usual', async ({ page }) => {
@@ -509,7 +509,7 @@ test.describe('desktop', () => {
     }
     await page.keyboard.press('k');
     await expectOnly(page, 'gauges');
-    await expect(open(page)).toHaveCount(3);
+    await expect(open(page)).toHaveCount(4);
     await page.keyboard.press('j');
     await expectOnly(page, 'tools');
     await expect(open(page)).toHaveCount(1);
@@ -530,7 +530,7 @@ test.describe('desktop', () => {
     await expectOnly(page, 'gauges');
     const shown = page.locator('#gauges .panel:not([hidden]) h2');
     await expect(shown).toHaveText('TokenGauge');
-    for (const name of ['remuda', 'TailGauge', 'smith']) {
+    for (const name of ['remuda', 'TailGauge', 'smith', 'token0']) {
       await page.keyboard.press('j');
       await expect(shown).toHaveText(name);
     }
@@ -539,7 +539,7 @@ test.describe('desktop', () => {
     await expect(open(page)).toHaveCount(2);
     await page.keyboard.press('k');
     await page.keyboard.press('k');
-    await expect(shown).toHaveText('TailGauge');
+    await expect(shown).toHaveText('smith');
     await expect(open(page)).toHaveCount(1);
   });
 
@@ -547,7 +547,7 @@ test.describe('desktop', () => {
     await page.goto('/desktop/#about');
     await page.keyboard.press('Control+3');
     await expectOnly(page, 'gauges');
-    await expect(page.locator('.steps i')).toHaveCount(6);
+    await expect(page.locator('.steps i')).toHaveCount(8);
     await expect(page.locator('.steps i:not(.on)')).toHaveCount(0);
     await page.keyboard.press('Control+7');
     await expectOnly(page, 'recomp');

@@ -15,7 +15,7 @@ export interface Workspace {
 export const workspaces: Workspace[] = [
   { id: 'about', label: 'hello', color: 'peach', accent: 'rose', blurb: '', tree: ['v', 0.54, 0, ['h', 0.44, 1, 2]] },
   { id: 'apps', label: 'marcdown', color: 'sky', accent: 'lav', blurb: 'My company: Nostragoalus, Rocket Vibe, Nightglass and five more, and what is still taped shut', tree: ['v', 0.58, 0, ['h', 0.46, 1, 2]], aliases: ['marcdown', 'sealed'] },
-  { id: 'gauges', label: 'toolbox', color: 'gold', accent: 'peach', blurb: 'Desktop gauges, smith, and the crate they share', tree: ['h', 0.6, 0, ['v', 0.5, 1, 2]] },
+  { id: 'gauges', label: 'toolbox', color: 'gold', accent: 'peach', blurb: 'Desktop gauges, smith, token0, Veil, and the crate they share', tree: ['h', 0.6, 0, ['v', 0.34, 1, ['v', 0.5, 2, 3]]] },
   { id: 'tools', label: 'claude code', color: 'lav', accent: 'rose', blurb: 'c2c-conv, resumove, t3cc, skills', tree: ['v', 0.5, 0, ['h', 0.5, ['v', 0.5, 1, 2], 3]] },
   { id: 'workshop', label: 'workbench', color: 'sage', accent: 'teal', blurb: 'Pouce Vert and Sheaf', tree: ['v', 0.5, 0, 1] },
   { id: 'ouroboros', label: 'ouroboros', color: 'rose', accent: 'peach', blurb: 'Eight lines of Python that kept growing', tree: ['v', 0.46, 0, 1] },

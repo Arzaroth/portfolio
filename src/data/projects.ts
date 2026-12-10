@@ -306,6 +306,24 @@ export const infrastructure: Project[] = [
   },
 ];
 
+export const veil: Project = {
+  name: 'Veil',
+  icon: '/icons/veil.svg',
+  description:
+    "A calm lock screen for Omarchy. Your windows blur into the wallpaper as the screen locks, a clock, your name and your battery wait on the other side, and unlocking plays the same fade in reverse. The password and fingerprint checks stay Omarchy's own.",
+  meta: 'QML, Quickshell, Omarchy',
+  links: [source('Veil')],
+};
+
+export const token0: Project = {
+  name: 'token0',
+  icon: '/icons/token0.svg',
+  description:
+    'An operating system in x86-64 assembly that boots straight into a language model. Power on, and a few milliseconds later Qwen3 waits for your first message, on every core and bit-exact with the reference. No Linux, no libc, no C, no drivers beyond a serial port, a screen and a keyboard.',
+  meta: 'x86-64 assembly, BIOS, UEFI',
+  links: [source('token0')],
+};
+
 export const smith: Project = {
   name: 'smith',
   icon: '/icons/smith.png',

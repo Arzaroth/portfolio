@@ -60,6 +60,13 @@ claude --resume now finds it from the new folder`,
 ${tint('g', 'imported 12 threads')}
 each thread resumes its Claude session, context included`,
   },
+  token0: {
+    token0: `${dim('booting qwen3-0.6b.t0 under QEMU/KVM, no OS underneath')}
+${tint('g', 'model loaded')} on every core ${dim('(bit-exact with the reference)')}
+
+${tint('y', '>')} hello
+${tint('c', 'Hello! How can I help you today?')}`,
+  },
   smith: {
     smith: `${dim('Showing 2 of 2 open pull requests in Arzaroth/portfolio')}
 

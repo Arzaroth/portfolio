@@ -17,7 +17,7 @@ export const RACK_UNITS = 42;
 export const servers: Server[] = [
   { id: 'about', name: 'Hello', top: 42, height: 2, color: 'cyan', ports: 2, blurb: '' },
   { id: 'apps', name: 'MarcDown', top: 39, height: 3, color: 'blue', ports: 4, blurb: 'Nostragoalus, Rocket Vibe, Nightglass and five more' },
-  { id: 'gauges', name: 'Gauges', top: 35, height: 2, color: 'yellow', ports: 3, blurb: 'Desktop panels, remuda, the crate they share, and the toolbox' },
+  { id: 'gauges', name: 'Gauges', top: 35, height: 2, color: 'yellow', ports: 3, blurb: 'Desktop panels, remuda, the crate they share, and the toolbox, token0 and Veil included' },
   { id: 'tools', name: 'Claude Code', top: 32, height: 2, color: 'violet', ports: 4, blurb: 'c2c-conv, resumove, t3cc, skills' },
   { id: 'workshop', name: 'Workbench', top: 29, height: 2, color: 'green', ports: 3, blurb: 'Pouce Vert, Sheaf' },
   { id: 'sealed', name: 'Under wraps', top: 26, height: 2, color: 'slate', ports: 2, blurb: "MarcDown's next five, names only", darkLed: true },

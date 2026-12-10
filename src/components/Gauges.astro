@@ -4,13 +4,14 @@ import Window from './Window.astro';
 import Panel from './Panel.astro';
 import Shell from './Shell.astro';
 import Project from './Project.astro';
-import { gauges, selvedge, codegauge, smith } from '../data/projects';
+import { gauges, selvedge, codegauge, smith, token0, veil } from '../data/projects';
 import { demos } from '../data/demos';
 
 const forgejo = codegauge.links![0].href;
 const shells = [
   ...gauges.map((g) => ({ project: g, path: `~/src/${g.name}`, ran: g.name.toLowerCase(), hint: g.name.toLowerCase(), demos: demos[g.name.toLowerCase()] })),
   { project: smith, path: '~/src/portfolio', ran: 'smith pr list', hint: 'smith', demos: demos.smith },
+  { project: token0, path: '~/src/token0', ran: 'token0 run models/qwen3-0.6b.t0', hint: 'token0', demos: demos.token0 },
 ];
 ---
 
@@ -36,5 +37,8 @@ const shells = [
   </Window>
   <Window kind="browser" title={codegauge.name} href={forgejo} host={forgejo.replace('https://', '')}>
     <Project project={codegauge} />
+  </Window>
+  <Window kind="notes" title="veil.md">
+    <Project project={veil} />
   </Window>
 </Workspace>

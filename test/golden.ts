@@ -12,6 +12,8 @@ import {
   services,
   skills,
   smith,
+  token0,
+  veil,
   tools,
   upstreamHref,
   workbench,
@@ -39,7 +41,7 @@ const project = (p: Project): Vector[] => [
 export const vectors = (live: Live): Vector[] => [
   ...elsewhere.map((l) => ({ what: `elsewhere: ${l.label}`, href: l.href })),
   { what: 'marcdown: site', href: marcdown.href },
-  ...[...marcdown.apps, ...tools, skills, ...gauges, codegauge, smith, ...workbench, ...infrastructure].flatMap(project),
+  ...[...marcdown.apps, ...tools, skills, ...gauges, codegauge, smith, veil, token0, ...workbench, ...infrastructure].flatMap(project),
   { what: 'selvedge: source', href: selvedge.href },
   { what: 'selvedge: lines saved', text: selvedge.saved },
   ...marcdown.works.map(({ name }) => ({ what: `marcdown, in the works: ${name}`, text: name })),

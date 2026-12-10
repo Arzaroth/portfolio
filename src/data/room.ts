@@ -226,7 +226,7 @@ const special = (l: Live): Record<string, Card> => ({
       aside: p.status,
       note: `${p.disc}. ${p.description}`,
     })),
-    footer: ['Built on ', { label: recomp.engine.name, href: recomp.engine.href }, '. Progress on ', { label: recomp.watcher.name, href: recomp.watcher.href }, '.'],
+    footer: ['Built on ', { label: recomp.engine.name, href: recomp.engine.href }, ', the engine we write together. Progress on ', { label: recomp.watcher.name, href: recomp.watcher.href }, '.'],
     links: [{ label: recomp.group.name, href: recomp.group.href }],
   },
   ouroboros: {

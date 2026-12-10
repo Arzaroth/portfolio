@@ -16,6 +16,7 @@ export interface Project {
 
 const gh = (repo: string) => `https://github.com/Arzaroth/${repo}`;
 const bozos = (repo: string) => `https://github.com/TheBozos/${repo}`;
+const md = (repo: string) => `https://github.com/MarcDownHQ/${repo}`;
 const source = (repo: string): Link => ({ label: 'Source', href: gh(repo) });
 
 export const elsewhere = [
@@ -31,7 +32,7 @@ export const apps: Project[] = [
     description:
       'A score-prediction game. Friends predict match scores, earn points for how close they get, and fight over per-competition and global leaderboards. Live crowd totals, bookmaker odds frozen at kickoff, one x2 joker per round, league chat. Football by default, and rugby union works too.',
     meta: 'TypeScript, Nuxt, Node or Bun',
-    links: [{ label: 'Play', href: 'https://goal.arzaroth.com' }, source('Nostragoalus')],
+    links: [{ label: 'Play', href: 'https://goal.arzaroth.com' }, { label: 'Source', href: md('Nostragoalus') }],
   },
   {
     name: 'La Coincherie',
@@ -64,16 +65,16 @@ export const lumen: Project = {
   description:
     "Swaps the home screen of an Android TV or Google TV for one that looks like the Apple TV's, and debloats the TV on the way. Everything can be undone: apps are disabled, never uninstalled, and the TV is backed up first. Behind the apps, the night sky turns at the Earth's real rate.",
   meta: 'Java, Android TV',
-  links: [source('Lumen')],
+  links: [{ label: 'Source', href: md('Lumen') }],
 };
 
 export const wyrmyon: Project = {
   name: 'wyrmyon',
   icon: '/icons/wyrmyon.png',
   description:
-    'Sends files and text from one machine to another with a short code, like magic-wormhole, and to anyone who uses it. When both ends run wyrmyon, the transfer goes over iroh instead: direct whenever the network allows, checked piece by piece, and resumed if it drops.',
-  meta: 'Rust, iroh',
-  links: [source('wyrmyon')],
+    'Sends files, folders and text from one machine to another with a short code, like magic-wormhole, and to anyone who uses it. When both ends run wyrmyon, the transfer goes over iroh instead: direct whenever the network allows, checked piece by piece, and resumed if it drops. On the desktop and on Android.',
+  meta: 'Rust, iroh, Flutter',
+  links: [{ label: 'Source', href: md('wyrmyon') }],
 };
 
 export const tools: Project[] = [
@@ -82,7 +83,7 @@ export const tools: Project[] = [
     icon: '/icons/c2c-conv.svg',
     description:
       'Share one Claude Code session with a second person. They watch it live, and when you let them, they type into it as if they were you. The Cs in c2c could be Claude, Codex... or even clown. Ever heard of clown to clown conversation?',
-    meta: 'TypeScript',
+    meta: 'Zig, TypeScript',
     links: [source('c2c-conv')],
   },
   {
@@ -278,9 +279,9 @@ export const recomp = {
       disc: 'SLUS-21216',
       status: 'Playable',
       description:
-        'Plays from start to finish in automated tests, and humans are playing it now. Fights run at about 60 frames per second with music and voices, drawn with OpenGL, at twice the resolution if you ask, and saves load back after a restart.',
+        'Every mode runs at 60 frames a second, with its movies, music and voices, from the American, European or Korean disc, and from the Arcade Edition fan mod too. Windows and Linux downloads, with a launcher that builds the game from your disc.',
       href: bozos('SoulCaliburIII_Recomp'),
-      tags: ['C++', 'Linux', 'Windows'],
+      tags: ['C++', 'BozoEngine', 'Linux', 'Windows'],
     },
     {
       name: 'Smash Court Tennis Pro Tournament 2',
@@ -288,9 +289,9 @@ export const recomp = {
       disc: 'SLUS-20933',
       status: 'Playable',
       description:
-        'Exhibition and World Tournament matches play, with music and sound effects, drawn with OpenGL at twice the resolution of the PS2. The memory card and the other modes are next.',
+        'Every mode plays at 60 frames a second, from Exhibition to Pro Tour with its player saved to the memory card, with the intro movie, music and sound effects. Windows and Linux downloads.',
       href: bozos('SmashCourtTennisProTournament2_Recomp'),
-      tags: ['C++', 'Linux'],
+      tags: ['C++', 'BozoEngine', 'Linux', 'Windows'],
     },
     {
       name: 'Fighting for One Piece',
@@ -298,9 +299,9 @@ export const recomp = {
       disc: 'SLPS-25545',
       status: 'Playable',
       description:
-        'Fights against the CPU play at a steady 60 frames per second, special moves and their cut-ins included, with music and sound effects, drawn with OpenGL at twice the resolution of the PS2. The movies are skipped for now.',
+        'Every mode plays at 60 frames a second on all eight stages: fights against the CPU or a second pad, Training, Gamble and its ending, Recording and Replay, with the movies, music, voices and memory card saves. Windows and Linux downloads.',
       href: bozos('FightingForOnePiece_Recomp'),
-      tags: ['C++', 'Linux'],
+      tags: ['C++', 'BozoEngine', 'Linux', 'Windows'],
     },
     {
       name: 'Champions of Norrath',
@@ -308,7 +309,7 @@ export const recomp = {
       disc: 'SLUS-20565',
       status: 'Bring-up',
       description:
-        "Built on BozoEngine, with no emulated PS2 hardware. It runs from the start-up screens into its levels, and the level geometry, textures and menus are starting to draw. Models, movies and the Windows build aren't there yet.",
+        "Runs in a window at 60 frames a second through character creation, the cutscenes and the town of Kelethin: lit levels, characters in their gear, fire and glows, the menus and the automap. Nobody has played it by hand yet, and the Windows build isn't there yet.",
       href: bozos('ChampionsOfNorrath_Recomp'),
       tags: ['C++', 'BozoEngine', 'Linux'],
     },

@@ -215,12 +215,18 @@ export interface Card {
   links?: Link[];
 }
 
+const badgeOf = (p: Project) => {
+  if (p.wip) return 'On the workbench';
+  if (marcdown.apps.includes(p)) return marcdown.name;
+  return undefined;
+};
+
 const projectCard = (id: string, p: Project): Card => ({
   id,
   name: p.name,
   icon: p.icon,
   sub: p.meta,
-  badge: p.wip ? 'On the workbench' : marcdown.apps.includes(p) ? marcdown.name : undefined,
+  badge: badgeOf(p),
   paragraphs: [p.description],
   rows: duties[id]?.map((d) => ({ title: d })) ?? p.parts?.map((x) => ({ title: x.name, href: x.href, note: x.note, icon: x.icon })),
   links: p.links,

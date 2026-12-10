@@ -26,6 +26,7 @@ const gh = (repo: string) => `https://github.com/Arzaroth/${repo}`;
 const bozos = (repo: string) => `https://github.com/TheBozos/${repo}`;
 const md = (repo: string) => `https://github.com/MarcDownHQ/${repo}`;
 const source = (repo: string): Link => ({ label: 'Source', href: gh(repo) });
+const mdSource = (repo: string): Link => ({ label: 'Source', href: md(repo) });
 
 export const elsewhere = [
   { label: 'GitHub', detail: '@Arzaroth', href: 'https://github.com/Arzaroth' },
@@ -41,7 +42,7 @@ export const apps: Project[] = [
     description:
       'A score-prediction game. Friends predict match scores, earn points for how close they get, and fight over per-competition and global leaderboards. Live crowd totals, bookmaker odds frozen at kickoff, one x2 joker per round, league chat. Football by default, and rugby union works too.',
     meta: 'TypeScript, Nuxt, Node or Bun',
-    links: [{ label: 'Play', href: 'https://goal.arzaroth.com' }, { label: 'Source', href: md('Nostragoalus') }],
+    links: [{ label: 'Play', href: 'https://goal.arzaroth.com' }, mdSource('Nostragoalus')],
   },
   {
     name: 'La Coincherie',
@@ -74,7 +75,7 @@ export const lumen: Project = {
   description:
     "Swaps the home screen of an Android TV or Google TV for one that looks like the Apple TV's, and debloats the TV on the way. Everything can be undone: apps are disabled, never uninstalled, and the TV is backed up first. Behind the apps, the night sky turns at the Earth's real rate.",
   meta: 'Java, Android TV',
-  links: [{ label: 'Source', href: md('Lumen') }],
+  links: [mdSource('Lumen')],
 };
 
 export const wyrmyon: Project = {
@@ -83,7 +84,7 @@ export const wyrmyon: Project = {
   description:
     'Sends files, folders and text from one machine to another with a short code, like magic-wormhole, and to anyone who uses it. When both ends run wyrmyon, the transfer goes over iroh instead: direct whenever the network allows, checked piece by piece, and resumed if it drops. On the desktop and on Android.',
   meta: 'Rust, iroh, Flutter',
-  links: [{ label: 'Source', href: md('wyrmyon') }],
+  links: [mdSource('wyrmyon')],
 };
 
 export const rocketVibe: Project = {
@@ -94,7 +95,7 @@ export const rocketVibe: Project = {
   meta: 'Rust, Linux, Windows, macOS, Android',
   links: [
     { label: 'Website', href: 'https://marcdownhq.github.io/rocket-vibe-website/' },
-    { label: 'Source', href: md('rocket-vibe') },
+    mdSource('rocket-vibe'),
   ],
 };
 
@@ -104,7 +105,7 @@ export const nightglass: Project = {
   description:
     'An IPTV player for M3U playlists, Xtream Codes and Stalker portals: live TV with its guide, films, series and replay. Plugins bring sources of their own, as WebAssembly components.',
   meta: 'Rust, Tauri, Svelte, libmpv',
-  links: [{ label: 'Source', href: md('nightglass') }],
+  links: [mdSource('nightglass')],
   parts: [
     {
       name: 'Antenne',
@@ -121,11 +122,17 @@ export const nightglass: Project = {
   ],
 };
 
+const app = (name: string) => {
+  const p = apps.find((x) => x.name === name);
+  if (!p) throw new Error(`no app named ${name}`);
+  return p;
+};
+
 export const marcdown = {
   name: 'MarcDown',
   href: 'https://marcdown.dev',
   lede: 'My software company, in Lyon. The apps I first built for friends ship under its name now, on phones, desktops and the web, and it keeps looking after them.',
-  apps: [apps[0], rocketVibe, nightglass, apps[1], apps[2], apps[3], wyrmyon, lumen],
+  apps: [app('Nostragoalus'), rocketVibe, nightglass, app('La Coincherie'), app('Yaek'), app('BlosSom'), wyrmyon, lumen],
   works: [
     { name: 'Donjon', icon: '/icons/donjon.png' },
     { name: 'Herse', icon: '/icons/herse.svg' },

@@ -10,6 +10,8 @@ CI and refuses a version with no dated section here.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-10
+
 ### Added
 
 - MarcDown, the company the apps now ship under, has its own section in the room, on the
@@ -260,7 +262,8 @@ CI and refuses a version with no dated section here.
   desktop and a phone browser.
 - `tools/deploy.sh` publishes `dist/` to arzaroth.com.
 
-[Unreleased]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.10.1...HEAD
+[Unreleased]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.11.0...HEAD
+[0.11.0]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.10.1...v0.11.0
 [0.10.1]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.10.0...v0.10.1
 [0.10.0]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.9.1...v0.10.0
 [0.9.1]: https://git.arzaroth.com/Arzaroth/portfolio/compare/v0.9.0...v0.9.1

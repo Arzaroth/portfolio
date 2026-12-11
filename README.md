@@ -88,6 +88,8 @@ done by hand:
 1. Move the `Unreleased` entries in `CHANGELOG.md` under a new dated version, and set the
    same version in `package.json`.
 2. Commit, then tag `vX.Y.Z` and push the tag.
-3. `mise run deploy` runs the checks and the end-to-end suite, builds, and rsyncs `dist/`
-   to `/srv/www/arzaroth.com/htdocs` on the host. Shared downloads live outside the web
-   root, in `/srv/www/arzaroth.com/files`, served under `/files/`.
+3. `mise run deploy` runs the checks and the end-to-end suite, builds, and publishes
+   `dist/` with `wrangler deploy`. The site is an assets-only Cloudflare Worker
+   (`wrangler.jsonc`) on the `arzaroth.com` custom domain; `wrangler login` once on the
+   machine you deploy from. Shared downloads are not part of the site: they live on
+   `files.arzaroth.com`, and a redirect rule in the zone sends `arzaroth.com/files/` there.

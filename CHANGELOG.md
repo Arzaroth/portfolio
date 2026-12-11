@@ -10,6 +10,12 @@ CI and refuses a version with no dated section here.
 
 ## [Unreleased]
 
+### Changed
+
+- The site is served by Cloudflare, as an assets-only Worker on arzaroth.com, instead of
+  the rack's web server. Shared downloads moved to files.arzaroth.com, and the old
+  `arzaroth.com/files/` links redirect there.
+
 ## [0.11.0] - 2026-12-10
 
 ### Added
